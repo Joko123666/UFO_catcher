@@ -1,0 +1,9 @@
+{
+  "status": "temporary",
+  "created": "2026-10-16",
+  "generator": "built-in image_gen",
+  "prompt": "Use case: logo-brand. Asset type: temporary Windows desktop game application icon for UFO Catcher, one square 1024x1024 image. Primary request: bold readable emblem of a silver flying saucer with a bright turquoise glass cockpit, projecting a cyan recovery beam downward around one small orange cargo cube. The UFO occupies the upper half, the cube is suspended beneath it in the lower half; clearly conveys salvaging cargo with a beam. Style: polished playful 2D game illustration, clean thick outlines and broad simple shapes matching a cartoon silver UFO with cyan canopy. Background: solid very dark navy square tile, subtle restrained light from the beam only, strong silhouette and high contrast. Composition: centered, generous 10 percent safety margin on all sides, saucer and cargo large and distinguishable even at 32 pixels; no extra tiny details. No text, no letters, no numbers, no watermark, no stars or extra objects, no mockup or surrounding desktop. Deliver a single complete icon.",
+  "conversion": "PNG and multi-resolution ICO; mechanical resizing only, no design edits",
+  "project_icon": "res://assets/icons/ufo_catcher_temporary.png",
+  "windows_icon": "res://assets/icons/ufo_catcher_temporary.ico"
+}
