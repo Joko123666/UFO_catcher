@@ -14,14 +14,17 @@ var panel := Rect2()
 var status := ""
 var progress := 0.0
 
-func present(rect: Rect2, module_rect: Rect2, label: String, stable: float) -> void:
-	if rect == zone and module_rect == module and label == status and stable == progress: return
+func present(rect: Rect2, module_rect: Rect2, label: String, stable: float, sandbox: bool) -> void:
+	var x := module_rect.position.x - PANEL_SIZE.x - 94.0
+	if x < 20.0:
+		# In free practice the emitter sits directly to the right of the hatch.
+		var fits_left := module_rect.position.x >= 20.0 + PANEL_SIZE.x + 16.0
+		x = 20.0 if sandbox and fits_left else module_rect.end.x + 46.0
+	if rect == zone and module_rect == module and label == status and stable == progress and panel.position.x == x: return
 	zone = rect
 	module = module_rect
 	status = label
 	progress = clampf(stable, 0.0, 1.0)
-	var x := module.position.x - PANEL_SIZE.x - 94
-	if x < 20: x = module.end.x + 46
 	panel = Rect2(Vector2(x, zone.get_center().y - PANEL_SIZE.y * 0.5), PANEL_SIZE)
 	queue_redraw()
 

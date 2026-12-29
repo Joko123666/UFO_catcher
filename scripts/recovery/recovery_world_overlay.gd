@@ -17,6 +17,7 @@ const MODE_PLAYING := RecoveryData.MODE_PLAYING
 const PHASE_RECOVERY := RecoveryData.PHASE_RECOVERY
 const PHASE_ESCAPE := RecoveryData.PHASE_ESCAPE
 const DAMAGE_FEEDBACK_DURATION := RecoveryData.DAMAGE_FEEDBACK_DURATION
+const INFO_OFFSET := Vector2(-60, -95)
 const SLOW_FIELD_INDEX := RecoveryData.SLOW_FIELD_INDEX
 const BEAMS := RecoveryData.BEAMS
 const RECOVERY_OBJECTS := RecoveryData.RECOVERY_OBJECTS
@@ -69,7 +70,8 @@ func _update_intake() -> void:
 	intake.visible = ui_mode == MODE_PLAYING and view_state.phase == PHASE_RECOVERY and is_instance_valid(ufo)
 	if not intake.visible: return
 	var zone: Rect2 = capture_controller.get_recovery_zone_rect()
-	intake.present(zone, capture_controller.get_recovery_module_rect(zone), view_state.intake_status, view_state.stable_progress)
+	intake.present(zone, capture_controller.get_recovery_module_rect(zone),
+		view_state.intake_status, view_state.stable_progress, view_state.sandbox_mode)
 
 
 func _draw() -> void:
@@ -245,10 +247,17 @@ func _label_obstacles() -> Array[Rect2]:
 	if intake.visible:
 		blocked.append(intake.panel)
 		blocked.append(intake.zone)
-	for state in target_states:
+	for index in range(target_states.size()):
+		var state: RecoveryTargetState = target_states[index]
 		if not state.is_available(): continue
 		var size: Vector2 = RECOVERY_OBJECTS[state.type_index].size
 		blocked.append(state.body.global_transform * Rect2(-size*0.5,size))
+		if view_state.sandbox_mode:
+			# Reserve the selected label and its damage readout so aim hints stay put on impact.
+			if index == view_state.selected_target:
+				blocked.append(Rect2(state.body.global_position + INFO_OFFSET - Vector2(0, 24), Vector2(180, 32)))
+			if index == view_state.selected_target or state.damage_timer > 0:
+				blocked.append(_damage_bar_rect(state).grow_individual(3, 32, 100, 8))
 	for obstacle in view_state.stage.get("obstacles",[]):
 		var size: Vector2 = obstacle.size
 		blocked.append(Transform2D(obstacle.get("rotation",0.0),obstacle.pos) * Rect2(-size*0.5,size))
@@ -406,6 +415,22 @@ func _draw_turntable(body: RigidBody2D) -> void:
 	_draw_arrow_head(center+axis*116,axis,tone)
 
 
+func _damage_bar_rect(state: RecoveryTargetState) -> Rect2:
+	var size: Vector2 = RECOVERY_OBJECTS[state.type_index].size
+	var width := clampf(size.x * 1.7, 58.0, 110.0)
+	return Rect2(state.body.global_position + Vector2(-width * 0.5, -size.y * 0.95 - 30.0), Vector2(width, 8))
+
+
+func _show_target_info(selected: RecoveryTargetState) -> bool:
+	if view_state.sandbox_mode and selected.damage_timer > 0.0:
+		return false
+	var index := view_state.selected_target
+	var illuminated: bool = (view_state.beam_firing and view_state.aim_preview.get("index", -1) == index
+		or view_state.observation_active and view_state.observation_target.get("index", -1) == index)
+	return not illuminated and selected.body.global_position.y > 190 and not view_state.affected_fields.any(
+		func(effect): return effect.index == index and effect.get("wind", false))
+
+
 func _draw_target_health_bars() -> void:
 	if view_state.phase == PHASE_RECOVERY and view_state.selected_target >= 0 and view_state.selected_target < target_states.size():
 		var selected: RecoveryTargetState = target_states[view_state.selected_target]
@@ -415,22 +440,19 @@ func _draw_target_health_bars() -> void:
 				_draw_dock_turn(pos, view_state.cargo_guide.turn_point)
 			draw_arc(pos, 85.0, 0, TAU, 48, Color(0.5, 1.0, 0.8, 0.75), 2.0)
 			if selected.on_turntable: _draw_turntable(selected.body)
-			var illuminated: bool = (view_state.beam_firing and view_state.aim_preview.get("index", -1) == view_state.selected_target
-				or view_state.observation_active and view_state.observation_target.get("index", -1) == view_state.selected_target)
 			if not view_state.cargo_guide.get("key","").is_empty() and selected.damage_timer <= 0:
 				_draw_cargo_key(pos)
-			elif not illuminated and pos.y > 190 and not view_state.affected_fields.any(func(effect): return effect.index == view_state.selected_target and effect.get("wind",false)):
-				draw_string(ThemeDB.fallback_font, pos + Vector2(-60, -95), "정보 대상 %d" % (view_state.selected_target + 1), HORIZONTAL_ALIGNMENT_LEFT, 180, 22, Color.WHITE)
+			elif _show_target_info(selected):
+				draw_string(ThemeDB.fallback_font, pos + INFO_OFFSET, "정보 대상 %d" % (view_state.selected_target + 1), HORIZONTAL_ALIGNMENT_LEFT, 180, 22, Color.WHITE)
 	for index in range(target_states.size()):
 		var state: RecoveryTargetState = target_states[index]
 		if not state.is_available() or state.damage_timer <= 0.0:
 			continue
 
-		var data: Dictionary = RECOVERY_OBJECTS[state.type_index]
-		var size: Vector2 = data["size"]
-		var bar_width := clampf(size.x * 1.7, 58.0, 110.0)
-		var bar_height := 8.0
-		var bar_pos := state.body.global_position + Vector2(-bar_width * 0.5, -size.y * 0.95 - 30.0)
+		var bar := _damage_bar_rect(state)
+		var bar_width := bar.size.x
+		var bar_height := bar.size.y
+		var bar_pos := bar.position
 		var health_ratio := clampf(state.health / state.max_health, 0.0, 1.0)
 		var alpha := clampf(state.damage_timer / DAMAGE_FEEDBACK_DURATION, 0.0, 1.0)
 		var fill_color := Color(0.34, 1.0, 0.55)
@@ -440,11 +462,11 @@ func _draw_target_health_bars() -> void:
 			fill_color = Color(1.0, 0.72, 0.18)
 		fill_color.a = alpha
 
-		draw_rect(Rect2(bar_pos - Vector2(2.0, 2.0), Vector2(bar_width + 4.0, bar_height + 4.0)), Color(0.02, 0.03, 0.04, 0.82 * alpha), true)
-		draw_rect(Rect2(bar_pos, Vector2(bar_width, bar_height)), Color(0.12, 0.12, 0.13, 0.9 * alpha), true)
+		draw_rect(bar.grow(2.0), Color(0.02, 0.03, 0.04, 0.82 * alpha), true)
+		draw_rect(bar, Color(0.12, 0.12, 0.13, 0.9 * alpha), true)
 		draw_rect(Rect2(bar_pos, Vector2(bar_width * health_ratio, bar_height)), fill_color, true)
 		if index == view_state.selected_target:
-			draw_rect(Rect2(bar_pos - Vector2(3.0, 3.0), Vector2(bar_width + 6.0, bar_height + 6.0)), Color(0.4, 0.95, 1.0, 0.95 * alpha), false, 2.0)
+			draw_rect(bar.grow(3.0), Color(0.4, 0.95, 1.0, 0.95 * alpha), false, 2.0)
 
 		var text_pos := bar_pos + Vector2(bar_width + 10.0, 6.0 - (1.0 - alpha) * 18.0)
 		var damage_text := "미세 손상" if state.last_damage < 0.05 else "-%.1f" % state.last_damage

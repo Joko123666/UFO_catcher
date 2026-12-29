@@ -32,11 +32,40 @@ func run_checks() -> void:
 	await test_horizontal()
 	await test_mass()
 	test_intake_edge()
+	await test_sandbox_labels()
 	await scene.feedback.shutdown()
 	scene.queue_free()
 	await process_frame
 	print("CARGO_GUIDANCE: ","PASS" if failures==0 else "FAIL"," checks=",count)
 	quit(0 if failures==0 else 1)
+
+func test_sandbox_labels() -> void:
+	preload("res://scripts/verify_scene_fixtures.gd").three_targets(scene)
+	# Compare the same geometry across frames while the damage timer changes.
+	for state in scene.target_states:
+		state.body.freeze = true
+	scene._select_target_index(2)
+	await shot("sandbox_labels")
+	var overlay = scene.world_overlay
+	var intake = overlay.intake
+	var selected = scene.target_states[2]
+	check(intake.visible and intake.panel.position.x >= 20 and intake.panel.end.x < intake.module.position.x,
+		"Free practice keeps the intake label on screen and left of the emitter")
+	check(intake.zone == scene._get_recovery_zone_rect(), "Moving the label leaves the physical intake unchanged")
+	check(overlay._show_target_info(selected), "Selected practice cargo starts with a label")
+	var aim_center: Vector2 = scene.target_states[1].body.global_position
+	var hint: Rect2 = overlay.aim_label_rect(aim_center)
+	check(not hint.intersects(Rect2(selected.body.global_position - Vector2(60, 119), Vector2(180, 32))),
+		"Aiming at the second target leaves the third target label visible")
+	scene._damage_target(2, 12.0, "impact")
+	await shot("sandbox_damage")
+	check(selected.damage_timer > 0 and not overlay._show_target_info(selected),
+		"Damage feedback takes priority over the practice cargo label")
+	check(hint == overlay.aim_label_rect(aim_center) and not hint.intersects(overlay._damage_bar_rect(selected)),
+		"Aim hint stays clear of the damage bar without jumping on impact")
+	scene._update_damage_feedback(Data.DAMAGE_FEEDBACK_DURATION)
+	await shot("sandbox_recovered_label")
+	check(overlay._show_target_info(selected), "Practice cargo label returns after damage feedback")
 
 func test_turn_lessons() -> void:
 	var view = scene.view_state
@@ -134,6 +163,8 @@ func test_horizontal() -> void:
 	var view = scene.view_state
 	var overlay = scene.world_overlay
 	check(overlay.intake.visible and overlay.intake.z_index + overlay.z_index < scene.target.z_index,"Intake backdrop stays behind cargo")
+	check(is_equal_approx(overlay.intake.panel.end.x, overlay.intake.module.position.x - 94.0),
+		"Campaign intake keeps its original connector length")
 	check(view.cargo_guide.get("key")=="F" and not scene.recovery_hud.help_label.text.contains("Space 유지"),"Aim before firing")
 	var marker: Rect2 = overlay.cargo_key_rect(scene.target.position)
 	check(not marker.intersects(scene._get_target_world_bounds(0)),"Aim key keeps crate unobscured")
