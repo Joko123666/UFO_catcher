@@ -1,0 +1,66 @@
+extends "res://scripts/verify_ui_ux.gd"
+
+const Data := preload("res://scripts/recovery/recovery_data.gd")
+
+# UI fixtures do not use a player's save or count as gameplay trials.
+func run_checks() -> void:
+	output_dir = preload("res://scripts/verify_output.gd").directory("res://build/ui_concept_20261012/screens")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output_dir))
+	root.content_scale_size = Vector2i(1920, 1080)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	scene = load("res://scenes/recovery_prototype.tscn").instantiate()
+	scene.set_meta("test_mode", true); scene.mission_briefing_enabled = false
+	root.add_child(scene)
+	scene.set_physics_process(false)
+	await settle()
+	for resolution in [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1920, 1080)]:
+		root.size = resolution
+		var prefix := str(resolution.x)
+		scene._set_ui_mode(scene.MODE_TITLE)
+		await shot(prefix + "_title")
+		check_visible_controls(scene.recovery_menu.title_panel)
+		scene._open_upgrades()
+		await shot(prefix + "_upgrades")
+		check_visible_controls(scene.upgrade_menu.ui)
+		check(root.gui_get_focus_owner() == scene.upgrade_menu.list, "Upgrade list starts with keyboard focus")
+		key(KEY_END)
+		await settle()
+		key(KEY_TAB)
+		check(root.gui_get_focus_owner() != null, "Upgrade navigation retains focus")
+		key(KEY_ESCAPE)
+		check(scene.ui_mode == scene.MODE_STAGE_SELECT, "Upgrade Escape returns to mission console")
+		scene._open_test_setup()
+		await shot(prefix + "_sandbox")
+		check_visible_controls(scene.sandbox_setup.ui)
+		var picker: OptionButton = scene.sandbox_setup.type_pickers[0]
+		picker.grab_focus()
+		key(KEY_ENTER)
+		await settle()
+		check(picker.get_popup().visible, "Keyboard opens the object picker")
+		await shot(prefix + "_picker")
+		key(KEY_ESCAPE)
+		await settle()
+		check(scene.ui_mode == Data.MODE_SANDBOX_SETUP, "First Escape closes only the picker")
+		key(KEY_ESCAPE)
+		check(scene.ui_mode == Data.MODE_TEST_MENU, "Second Escape returns setup to the test room")
+		key(KEY_ESCAPE)
+		scene._open_field_lab()
+		await shot(prefix + "_lab")
+		check_visible_controls(scene.field_lab.ui)
+		key(KEY_TAB)
+		check(root.gui_get_focus_owner() == scene.field_lab.practice_button, "Lab Tab selects the practice action")
+		key(KEY_ESCAPE)
+		check(scene.ui_mode == Data.MODE_TEST_MENU, "Lab Escape returns to test room")
+		key(KEY_ESCAPE)
+		scene._start_stage(0)
+		await shot(prefix + "_briefing")
+		scene._set_stage_phase(scene.PHASE_RECOVERY)
+		await shot(prefix + "_tutorial")
+		check_visible_controls(scene.recovery_hud.get_node("InfoPanel"))
+		check(scene.recovery_hud.phase_label.text.contains("[회수]"), "Console marks the active phase")
+	var rendered := DisplayServer.get_name() != "headless"
+	var file := FileAccess.open(output_dir + ("/concept_rendered_report.json" if rendered else "/concept_headless_report.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify({"failures": failures, "resolutions": [1280, 1366, 1920], "screenshots": 21 if rendered else 0, "player_save_used": false}, "\t"))
+	print("UI_CONCEPT: ", "PASS" if failures == 0 else "FAIL")
+	quit(0 if failures == 0 else 1)

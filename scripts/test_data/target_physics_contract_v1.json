@@ -1,0 +1,5879 @@
+[
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.14999997615814,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.14999997615814,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.14999997615814,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 75.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 92.0,
+					"radius": 22.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 113.0,
+					"radius": 26.5
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.40000009536743,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.40000009536743,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.40000009536743,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 150.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(84.0, 76.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(11.99997, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 592.199951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.149999994039536,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 0.449999982118607,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 592.199951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.149999994039536,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 0.449999982118607,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.00006, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 592.199951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.149999994039536,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 0.449999982118607,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(11.99997, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 2368.7998046875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [
+			{
+				"mass": 0.599999976158143,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 1.79999992847443,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 2368.7998046875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [
+			{
+				"mass": 0.599999976158143,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 1.79999992847443,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.00006, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 2368.7998046875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [
+			{
+				"mass": 0.599999976158143,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 1.79999992847443,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(11.99997, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7895.99951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.99999992052714,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 5.99999976158143,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7895.99951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.99999992052714,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 5.99999976158143,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(12.00006, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(12.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7895.99951171875,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.99999992052714,
+				"position": "(-24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			},
+			{
+				"mass": 5.99999976158143,
+				"position": "(24.0, 0.0)",
+				"size": "(48.0, 66.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(24.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 66.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.800000011920929,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.800000011920929,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.800000011920929,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CircleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"radius": 34.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.39999997615814,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.39999997615814,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 1.39999997615814,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "CapsuleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"height": 132.0,
+					"radius": 17.0
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(144.0, 36.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66663)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 451.733337402344,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 451.733337402344,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 451.733337402344,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66663)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1505.77783203125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1505.77783203125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1505.77783203125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66663)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6023.111328125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6023.111328125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 14.66666)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 14.66667)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6023.111328125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "ConvexPolygonShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"points": [
+						"(0.0, -44.0)",
+						"(44.0, 44.0)",
+						"(-44.0, 44.0)"
+					]
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1153.11022949219,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.342857148695965,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 0.257142861521974,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14285)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1153.11022949219,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.342857148695965,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 0.257142861521974,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1153.11022949219,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.342857148695965,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 0.257142861521974,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5381.18115234375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.79999995231628,
+		"mass_parts": [
+			{
+				"mass": 1.60000002724784,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 1.20000002043588,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14285)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5381.18115234375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.79999995231628,
+		"mass_parts": [
+			{
+				"mass": 1.60000002724784,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 1.20000002043588,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5381.18115234375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.79999995231628,
+		"mass_parts": [
+			{
+				"mass": 1.60000002724784,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 1.20000002043588,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15374.802734375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.57142864927954,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 3.42857148695965,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14285)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15374.802734375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.57142864927954,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 3.42857148695965,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-13.71429, 17.14282)",
+		"angular_damp": 0.579999983310699,
+		"center": "(-13.71429, 17.14286)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15374.802734375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.57142864927954,
+				"position": "(-36.0, 0.0)",
+				"size": "(32.0, 112.0)"
+			},
+			{
+				"mass": 3.42857148695965,
+				"position": "(16.0, 40.0)",
+				"size": "(72.0, 32.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-36.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 112.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(72.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.000031, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 996.599975585938,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 996.599975585938,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 996.599975585938,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.000031, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 4983.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.0,
+		"mass_parts": [
+			{
+				"mass": 1.5,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 1.5,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 4983.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.0,
+		"mass_parts": [
+			{
+				"mass": 1.5,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 1.5,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 4983.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.0,
+		"mass_parts": [
+			{
+				"mass": 1.5,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 1.5,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.000031, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 13288.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.0,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 4.0,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 13288.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.0,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 4.0,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -13.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -13.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 13288.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 4.0,
+				"position": "(0.0, -40.0)",
+				"size": "(120.0, 28.0)"
+			},
+			{
+				"mass": 4.0,
+				"position": "(0.0, 14.0)",
+				"size": "(28.0, 80.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(120.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 14.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(28.0, 80.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1303.21997070313,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.27,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.06,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1303.21997070313,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.27,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.06,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1303.21997070313,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.27,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.06,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 8688.1337890625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 1.8,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.4,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 1.8,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 8688.1337890625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 1.8,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.4,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 1.8,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 8688.1337890625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 1.8,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.4,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 1.8,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 17376.267578125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 3.6,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 17376.267578125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 3.6,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 17376.267578125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 3.6,
+				"position": "(-44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 0.0)",
+				"size": "(52.0, 18.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(44.0, 0.0)",
+				"size": "(36.0, 64.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(52.0, 18.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(44.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(36.0, 64.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-0.000061, -34.08008)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 699.772155761719,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.504,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.096,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.07999)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 699.772155761719,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.504,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.096,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.08005)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 699.772155761719,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.504,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.096,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-0.000061, -34.08008)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5831.4345703125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 4.2,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.07999)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5831.4345703125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 4.2,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.08005)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 5831.4345703125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 4.2,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 0.8,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(-0.000061, -34.08008)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9330.2958984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 6.72,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 1.28,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.07999)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9330.2958984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 6.72,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 1.28,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, -34.08005)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, -34.08)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9330.2958984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 6.72,
+				"position": "(0.0, -44.0)",
+				"size": "(80.0, 36.0)"
+			},
+			{
+				"mass": 1.28,
+				"position": "(0.0, 18.0)",
+				"size": "(24.0, 88.0)"
+			}
+		],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -44.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 36.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 18.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 88.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 2.40000009536743,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(0.0, 0.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(0.0, 0.0)",
+		"center_mode": 0,
+		"gravity": 1.0,
+		"inertia": 0.0,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [],
+		"max_health": 100.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 72.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.499969, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1136.65002441406,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.112499998323619,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.0937499986030162,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 0.393749994132668,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1136.65002441406,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.112499998323619,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.0937499986030162,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 0.393749994132668,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1136.65002441406,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.112499998323619,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.0937499986030162,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 0.393749994132668,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.499969, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6062.13330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [
+			{
+				"mass": 0.599999991059303,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.49999999254942,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 2.09999996870756,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6062.13330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [
+			{
+				"mass": 0.599999991059303,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.49999999254942,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 2.09999996870756,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 6062.13330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 3.20000004768372,
+		"mass_parts": [
+			{
+				"mass": 0.599999991059303,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 0.49999999254942,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 2.09999996870756,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.499969, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15155.3330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.49999997764826,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 1.24999998137355,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 5.2499999217689,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15155.3330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.49999997764826,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 1.24999998137355,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 5.2499999217689,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(5.5, 18.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(5.5, 18.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15155.3330078125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.49999997764826,
+				"position": "(-40.0, 0.0)",
+				"size": "(32.0, 104.0)"
+			},
+			{
+				"mass": 1.24999998137355,
+				"position": "(16.0, -36.0)",
+				"size": "(80.0, 32.0)"
+			},
+			{
+				"mass": 5.2499999217689,
+				"position": "(16.0, 36.0)",
+				"size": "(80.0, 32.0)"
+			}
+		],
+		"max_health": 125.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(-40.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 104.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, -36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(16.0, 36.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(80.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.60001, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1076.583984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.09,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 0.39,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1076.583984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.09,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 0.39,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1076.583984375,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.09,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 0.39,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.60001, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7177.2265625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 0.8,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.6,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 2.6,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7177.2265625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 0.8,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.6,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 2.6,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 7177.2265625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 4.0,
+		"mass_parts": [
+			{
+				"mass": 0.8,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 0.6,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 2.6,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.60001, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 14354.453125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 1.2,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 5.2,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 14354.453125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 1.2,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 5.2,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(13.59998, 3.0)",
+		"angular_damp": 0.579999983310699,
+		"center": "(13.6, 3.0)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 14354.453125,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 40.0)",
+				"size": "(128.0, 32.0)"
+			},
+			{
+				"mass": 1.2,
+				"position": "(-48.0, -16.0)",
+				"size": "(32.0, 80.0)"
+			},
+			{
+				"mass": 5.2,
+				"position": "(32.0, -4.0)",
+				"size": "(32.0, 56.0)"
+			}
+		],
+		"max_health": 140.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(128.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-48.0, -16.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 80.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(32.0, -4.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(32.0, 56.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.400024)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1154.82495117188,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.042,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.036,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 0.132,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1154.82495117188,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.042,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.036,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 0.132,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.27997, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 1154.82495117188,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 0.600000023841858,
+		"mass_parts": [
+			{
+				"mass": 0.12,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.042,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 0.27,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.036,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 0.132,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.400024)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9623.541015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 1.0,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.35,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 2.25,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.1,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9623.541015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 1.0,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.35,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 2.25,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.1,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.27997, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 9623.541015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 5.0,
+		"mass_parts": [
+			{
+				"mass": 1.0,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.35,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 2.25,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.3,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.1,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.400024)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15397.666015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.56,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.48,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.76,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": -0.699999988079071,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.28003, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15397.666015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.56,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.48,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.76,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 0.0,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	},
+	{
+		"actual_center_local": "(21.27997, 6.399994)",
+		"angular_damp": 0.579999983310699,
+		"center": "(21.28, 6.4)",
+		"center_mode": 1,
+		"gravity": 1.0,
+		"inertia": 15397.666015625,
+		"layer": 1,
+		"linear_damp": 0.25,
+		"mask": 1,
+		"mass": 8.0,
+		"mass_parts": [
+			{
+				"mass": 1.6,
+				"position": "(0.0, 0.0)",
+				"size": "(64.0, 48.0)"
+			},
+			{
+				"mass": 0.56,
+				"position": "(-56.0, 0.0)",
+				"size": "(48.0, 28.0)"
+			},
+			{
+				"mass": 3.6,
+				"position": "(56.0, 0.0)",
+				"size": "(48.0, 44.0)"
+			},
+			{
+				"mass": 0.48,
+				"position": "(0.0, -40.0)",
+				"size": "(24.0, 32.0)"
+			},
+			{
+				"mass": 1.76,
+				"position": "(0.0, 40.0)",
+				"size": "(40.0, 32.0)"
+			}
+		],
+		"max_health": 160.0,
+		"position": "(720.0, 450.0)",
+		"rotation": 1.10000002384186,
+		"shapes": [
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(64.0, 48.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(-56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 28.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(56.0, 0.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(48.0, 44.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, -40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(24.0, 32.0)"
+				}
+			},
+			{
+				"class": "RectangleShape2D",
+				"position": "(0.0, 40.0)",
+				"rotation": 0.0,
+				"shape": {
+					"size": "(40.0, 32.0)"
+				}
+			}
+		]
+	}
+]

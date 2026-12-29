@@ -14,10 +14,12 @@ func _initialize() -> void:
 func _capture() -> void:
 	var scene: Node = load(SCENE_PATH).instantiate()
 	root.size = Vector2i(1920, 1080)
+	scene.set_meta("test_mode", true)
+	scene.mission_briefing_enabled = false
 	root.add_child(scene)
 
 	await process_frame
-	scene._start_stage(2)
+	preload("res://scripts/verify_scene_fixtures.gd").three_targets(scene)
 
 	await process_frame
 	await process_frame
