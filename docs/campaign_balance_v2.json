@@ -1,0 +1,129 @@
+{
+  "status": "runtime_balance_v2",
+  "stages": [
+    {
+      "quote": 240.0,
+      "first_clear_bonus": 80,
+      "base_fuel": 120.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 260.0,
+      "first_clear_bonus": 100,
+      "base_fuel": 120.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 340.0,
+      "first_clear_bonus": 160,
+      "base_fuel": 135.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 360.0,
+      "first_clear_bonus": 180,
+      "base_fuel": 190.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 440.0,
+      "first_clear_bonus": 200,
+      "base_fuel": 180.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 520.0,
+      "first_clear_bonus": 240,
+      "base_fuel": 190.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 220.0,
+      "first_clear_bonus": 210,
+      "base_fuel": 175.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 300.0,
+      "first_clear_bonus": 150,
+      "base_fuel": 200.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 360.0,
+      "first_clear_bonus": 100,
+      "base_fuel": 220.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 260.0,
+      "first_clear_bonus": 200,
+      "base_fuel": 200.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 380.0,
+      "first_clear_bonus": 110,
+      "base_fuel": 230.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 300.0,
+      "first_clear_bonus": 200,
+      "base_fuel": 210.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 480.0,
+      "first_clear_bonus": 100,
+      "base_fuel": 250.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 540.0,
+      "first_clear_bonus": 140,
+      "base_fuel": 270.0,
+      "repeat_rate": 0.65
+    },
+    {
+      "quote": 620.0,
+      "first_clear_bonus": 160,
+      "base_fuel": 280.0,
+      "repeat_rate": 0.65
+    }
+  ],
+  "schedules": {
+    "lean": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "full": [
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2
+    ]
+  }
+}

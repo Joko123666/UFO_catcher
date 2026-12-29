@@ -1,0 +1,662 @@
+{
+  "status": "design_only_not_loaded_by_game",
+  "version": 1,
+  "stage_count": 15,
+  "tutorial_included_in_stage_1": true,
+  "initial_beams": [
+    1,
+    2,
+    3
+  ],
+  "runtime_price_source": "scripts/recovery/recovery_upgrade_catalog.gd",
+  "approved_price_source": "docs/upgrade_pricing_design_v1.json",
+  "price_and_effect_changes": false,
+  "global_cap_after_stage": {
+    "0": 1,
+    "3": 2,
+    "6": 3,
+    "9": 4,
+    "11": 5
+  },
+  "unlock_after_stage": {
+    "3": [
+      4,
+      5
+    ],
+    "6": [
+      0
+    ],
+    "9": [
+      6
+    ],
+    "11": [
+      7
+    ]
+  },
+  "training_stages": {
+    "4": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "5": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "0": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "6": [
+      10,
+      11,
+      14,
+      15
+    ],
+    "7": [
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "testing_rules": "docs/human_playtest_rules.md version1.0",
+  "stages": [
+    {
+      "stage": 1,
+      "stable_id": "tutorial",
+      "concept": "첫 회수",
+      "learn": "관찰·양방향 회전·위로·안정 회수",
+      "master": "F·V 이후 입력 해제와 Space 놓기",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        1.2
+      ],
+      "base_fuel": 120,
+      "learning_duration_target_seconds": [
+        60,
+        100
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 240,
+      "first_clear_bonus": 80,
+      "recommended_after_clear": [
+        "beam_1_effect",
+        "ship_fuel"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "stage": 2,
+      "stable_id": "ranch",
+      "concept": "기울어진 화물",
+      "learn": "자세에 따른 위로 힘의 방향",
+      "master": "짧은 회전·짧은 발사·놓고 확인",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        1.8
+      ],
+      "base_fuel": 120,
+      "learning_duration_target_seconds": [
+        45,
+        80
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 260,
+      "first_clear_bonus": 100,
+      "recommended_after_clear": [
+        "beam_1_efficiency",
+        "beam_3_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "stage": 3,
+      "stable_id": "resort",
+      "concept": "방향 운반",
+      "learn": "미리 자세를 만들고 짧게 운반",
+      "master": "기본 3종으로 처음부터 회수까지",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        2.4
+      ],
+      "base_fuel": 135,
+      "learning_duration_target_seconds": [
+        55,
+        90
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [
+        4,
+        5
+      ],
+      "quote": 340,
+      "first_clear_bonus": 160,
+      "recommended_after_clear": [
+        "beam_4_efficiency",
+        "beam_5_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "stage": 4,
+      "stable_id": "horizontal_intro",
+      "concept": "좌우 화물장",
+      "learn": "위로·좌우 빔의 전환",
+      "master": "높이 확보·좌우 이동·재조준",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        2.4
+      ],
+      "base_fuel": 170,
+      "learning_duration_target_seconds": [
+        55,
+        90
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 360,
+      "first_clear_bonus": 180,
+      "recommended_after_clear": [
+        "beam_4_effect",
+        "beam_5_effect"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "stage": 5,
+      "stable_id": "horizontal_wind",
+      "concept": "분류 창고",
+      "learn": "다른 질량의 대상과 Tab 선택",
+      "master": "한 대상씩 관찰·운반·안정화",
+      "target_count": 2,
+      "example_target_types": [
+        12,
+        0
+      ],
+      "example_masses": [
+        2.4,
+        0.6
+      ],
+      "base_fuel": 180,
+      "learning_duration_target_seconds": [
+        65,
+        105
+      ],
+      "obstacle_level": 1,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 440,
+      "first_clear_bonus": 200,
+      "recommended_after_clear": [
+        "ship_fuel",
+        "ship_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "stage": 6,
+      "stable_id": "transport_combo",
+      "concept": "바람 농장",
+      "learn": "바람을 피하거나 미리 제동하는 경로",
+      "master": "위험 진입 전 경로 선택·전환",
+      "target_count": 2,
+      "example_target_types": [
+        12,
+        0
+      ],
+      "example_masses": [
+        2.4,
+        0.6
+      ],
+      "base_fuel": 190,
+      "learning_duration_target_seconds": [
+        75,
+        120
+      ],
+      "obstacle_level": 1,
+      "max_blockers": 0,
+      "max_wind_zones": 1,
+      "unlock_after_clear": [
+        0
+      ],
+      "quote": 520,
+      "first_clear_bonus": 240,
+      "recommended_after_clear": [
+        "beam_0_efficiency",
+        "beam_0_effect"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "stage": 7,
+      "stable_id": "screen_lift_intro",
+      "concept": "기울어진 구조물",
+      "learn": "위로와 화면 상승의 차이",
+      "master": "상승으로 높이 확보·위로로 연비 절약",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        2.4
+      ],
+      "base_fuel": 175,
+      "learning_duration_target_seconds": [
+        50,
+        85
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 320,
+      "first_clear_bonus": 380,
+      "recommended_after_clear": [
+        "beam_0_efficiency",
+        "beam_0_effect"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "stage": 8,
+      "stable_id": "screen_lift_practice",
+      "concept": "차폐 작업장",
+      "learn": "물체 충돌과 광선 차단의 차이",
+      "master": "차단판 앞에서 좌우 우회 후 상승",
+      "target_count": 1,
+      "example_target_types": [
+        12
+      ],
+      "example_masses": [
+        2.4
+      ],
+      "base_fuel": 200,
+      "learning_duration_target_seconds": [
+        65,
+        110
+      ],
+      "obstacle_level": 3,
+      "max_blockers": 1,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 560,
+      "first_clear_bonus": 260,
+      "recommended_after_clear": [
+        "ship_fuel",
+        "ship_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "stage": 9,
+      "stable_id": "observatory",
+      "concept": "폐쇄된 관측소",
+      "learn": "형태 전체와 무게중심을 따로 보기",
+      "master": "팔 끝 포함 자세 정렬·조기 회전 제동",
+      "target_count": 2,
+      "example_target_types": [
+        13,
+        12
+      ],
+      "example_masses": [
+        3.2,
+        2.4
+      ],
+      "base_fuel": 220,
+      "learning_duration_target_seconds": [
+        85,
+        135
+      ],
+      "obstacle_level": 2,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [
+        6
+      ],
+      "quote": 640,
+      "first_clear_bonus": 320,
+      "recommended_after_clear": [
+        "beam_6_effect",
+        "beam_6_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "stage": 10,
+      "stable_id": "slow_intro",
+      "concept": "감속 실습장",
+      "learn": "감속장 배치와 실제 제동 범위",
+      "master": "흡인 구간 밖에서 제동하고 다시 운반",
+      "target_count": 1,
+      "example_target_types": [
+        13
+      ],
+      "example_masses": [
+        3.2
+      ],
+      "base_fuel": 200,
+      "learning_duration_target_seconds": [
+        55,
+        95
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 1,
+      "unlock_after_clear": [],
+      "quote": 360,
+      "first_clear_bonus": 520,
+      "recommended_after_clear": [
+        "beam_6_effect",
+        "beam_6_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "stage": 11,
+      "stable_id": "relay",
+      "concept": "중계 기지",
+      "learn": "감속장이 필요한 상황을 고르기",
+      "master": "안정된 대상에는 설치 생략",
+      "target_count": 2,
+      "example_target_types": [
+        13,
+        12
+      ],
+      "example_masses": [
+        3.2,
+        2.4
+      ],
+      "base_fuel": 230,
+      "learning_duration_target_seconds": [
+        75,
+        120
+      ],
+      "obstacle_level": 1,
+      "max_blockers": 0,
+      "max_wind_zones": 1,
+      "unlock_after_clear": [
+        7
+      ],
+      "quote": 660,
+      "first_clear_bonus": 360,
+      "recommended_after_clear": [
+        "beam_7_effect",
+        "beam_7_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "stage": 12,
+      "stable_id": "anti_intro",
+      "concept": "반중력 실습장",
+      "learn": "반중력으로 다음 조작 준비하기",
+      "master": "낙하가 빨라지기 전 설치·다음 빔 준비",
+      "target_count": 1,
+      "example_target_types": [
+        13
+      ],
+      "example_masses": [
+        3.2
+      ],
+      "base_fuel": 210,
+      "learning_duration_target_seconds": [
+        55,
+        95
+      ],
+      "obstacle_level": 0,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 400,
+      "first_clear_bonus": 680,
+      "recommended_after_clear": [
+        "beam_7_effect",
+        "beam_7_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "stage": 13,
+      "stable_id": "anti_practice",
+      "concept": "탐사 장치 회수",
+      "learn": "무거운 비대칭 물체의 운반 순서",
+      "master": "회전 전에 높이 확보·유효 범위 확인",
+      "target_count": 2,
+      "example_target_types": [
+        15,
+        12
+      ],
+      "example_masses": [
+        5.0,
+        2.4
+      ],
+      "base_fuel": 250,
+      "learning_duration_target_seconds": [
+        85,
+        135
+      ],
+      "obstacle_level": 1,
+      "max_blockers": 0,
+      "max_wind_zones": 0,
+      "unlock_after_clear": [],
+      "quote": 780,
+      "first_clear_bonus": 380,
+      "recommended_after_clear": [
+        "ship_fuel",
+        "ship_hull"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "stage": 14,
+      "stable_id": "anti_combo",
+      "concept": "필드 운용 구역",
+      "learn": "필드별 역할에 따라 선택하기",
+      "master": "제동과 낙하 완화를 구별·필요할 때 교체",
+      "target_count": 2,
+      "example_target_types": [
+        13,
+        15
+      ],
+      "example_masses": [
+        3.2,
+        5.0
+      ],
+      "base_fuel": 270,
+      "learning_duration_target_seconds": [
+        100,
+        150
+      ],
+      "obstacle_level": 3,
+      "max_blockers": 1,
+      "max_wind_zones": 1,
+      "unlock_after_clear": [],
+      "quote": 920,
+      "first_clear_bonus": 420,
+      "recommended_after_clear": [
+        "beam_7_effect",
+        "beam_7_efficiency"
+      ],
+      "purchase_timing": "before_next_stage",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "stage": 15,
+      "stable_id": "anti_advanced",
+      "concept": "최종 구조 임무",
+      "learn": "상황에 맞는 운반 계획 수립",
+      "master": "관찰→경로→장비→회수→안전 이탈",
+      "target_count": 2,
+      "example_target_types": [
+        13,
+        15
+      ],
+      "example_masses": [
+        3.2,
+        5.0
+      ],
+      "base_fuel": 280,
+      "learning_duration_target_seconds": [
+        110,
+        170
+      ],
+      "obstacle_level": 3,
+      "max_blockers": 1,
+      "max_wind_zones": 1,
+      "unlock_after_clear": [],
+      "quote": 1080,
+      "first_clear_bonus": 600,
+      "recommended_after_clear": [
+        "beam_7_effect",
+        "beam_7_efficiency"
+      ],
+      "purchase_timing": "post_ending_optional",
+      "available_at_start": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    }
+  ]
+}

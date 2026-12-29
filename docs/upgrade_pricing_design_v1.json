@@ -1,0 +1,504 @@
+{
+  "status": "design_only_not_loaded_by_game",
+  "version": 1,
+  "currency": "우주달러",
+  "max_level": 5,
+  "global_installed_level_surcharge": 0,
+  "global_caps": [
+    {
+      "milestone": "new_game",
+      "example_after_stage": 0,
+      "cap": 1
+    },
+    {
+      "milestone": "local_transport",
+      "example_after_stage": 3,
+      "cap": 2
+    },
+    {
+      "milestone": "transport_combo",
+      "example_after_stage": 6,
+      "cap": 3
+    },
+    {
+      "milestone": "complex_control",
+      "example_after_stage": 9,
+      "cap": 4
+    },
+    {
+      "milestone": "slowdown_practice",
+      "example_after_stage": 12,
+      "cap": 5
+    }
+  ],
+  "gear_qualification_caps": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "legacy_level_map": {
+    "0": 0,
+    "1": 2,
+    "2": 4,
+    "3": 5
+  },
+  "effect_units": [
+    0.5,
+    1,
+    1.5,
+    2,
+    3
+  ],
+  "cumulative_effects": {
+    "force_torque_bonus": [
+      0.06,
+      0.12,
+      0.18,
+      0.24,
+      0.36
+    ],
+    "beam_fuel_reduction": [
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.24
+    ],
+    "ship_fuel_bonus": [
+      0.075,
+      0.15,
+      0.225,
+      0.3,
+      0.45
+    ],
+    "ship_hull_bonus": [
+      10,
+      20,
+      30,
+      40,
+      60
+    ],
+    "global_fuel_reduction": [
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15
+    ],
+    "ship_speed_bonus": [
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.24
+    ],
+    "slow_strength_bonus": [
+      0.075,
+      0.15,
+      0.225,
+      0.3,
+      0.45
+    ],
+    "field_radius_bonus": [
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "field_duration_bonus": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5
+    ],
+    "anti_residual_gravity_exponent": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3
+    ]
+  },
+  "items": {
+    "beam_1_effect": {
+      "equipment": "local_up",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        80,
+        140,
+        230,
+        350,
+        520
+      ]
+    },
+    "beam_1_efficiency": {
+      "equipment": "local_up",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        70,
+        120,
+        200,
+        300,
+        440
+      ]
+    },
+    "beam_2_effect": {
+      "equipment": "ccw",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        60,
+        100,
+        170,
+        260,
+        380
+      ]
+    },
+    "beam_2_efficiency": {
+      "equipment": "ccw",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        60,
+        100,
+        170,
+        260,
+        380
+      ]
+    },
+    "beam_3_effect": {
+      "equipment": "cw",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        60,
+        100,
+        170,
+        260,
+        380
+      ]
+    },
+    "beam_3_efficiency": {
+      "equipment": "cw",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        60,
+        100,
+        170,
+        260,
+        380
+      ]
+    },
+    "beam_4_effect": {
+      "equipment": "left",
+      "unlock_after_example_stage": 3,
+      "prices": [
+        100,
+        170,
+        280,
+        430,
+        630
+      ]
+    },
+    "beam_4_efficiency": {
+      "equipment": "left",
+      "unlock_after_example_stage": 3,
+      "prices": [
+        90,
+        150,
+        250,
+        380,
+        560
+      ]
+    },
+    "beam_5_effect": {
+      "equipment": "right",
+      "unlock_after_example_stage": 3,
+      "prices": [
+        100,
+        170,
+        280,
+        430,
+        630
+      ]
+    },
+    "beam_5_efficiency": {
+      "equipment": "right",
+      "unlock_after_example_stage": 3,
+      "prices": [
+        90,
+        150,
+        250,
+        380,
+        560
+      ]
+    },
+    "beam_0_effect": {
+      "equipment": "screen_up",
+      "unlock_after_example_stage": 6,
+      "prices": [
+        130,
+        220,
+        360,
+        550,
+        800
+      ]
+    },
+    "beam_0_efficiency": {
+      "equipment": "screen_up",
+      "unlock_after_example_stage": 6,
+      "prices": [
+        110,
+        190,
+        310,
+        470,
+        680
+      ]
+    },
+    "beam_6_effect": {
+      "equipment": "slow",
+      "unlock_after_example_stage": 9,
+      "prices": [
+        160,
+        270,
+        440,
+        670,
+        980
+      ]
+    },
+    "beam_6_efficiency": {
+      "equipment": "slow",
+      "unlock_after_example_stage": 9,
+      "prices": [
+        130,
+        220,
+        360,
+        550,
+        800
+      ]
+    },
+    "beam_7_effect": {
+      "equipment": "anti",
+      "unlock_after_example_stage": 12,
+      "prices": [
+        190,
+        320,
+        520,
+        790,
+        1160
+      ]
+    },
+    "beam_7_efficiency": {
+      "equipment": "anti",
+      "unlock_after_example_stage": 12,
+      "prices": [
+        150,
+        250,
+        410,
+        630,
+        920
+      ]
+    },
+    "ship_fuel": {
+      "equipment": "ship",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        100,
+        170,
+        280,
+        430,
+        630
+      ]
+    },
+    "ship_hull": {
+      "equipment": "ship",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        100,
+        170,
+        280,
+        430,
+        630
+      ]
+    },
+    "ship_efficiency": {
+      "equipment": "ship",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        120,
+        200,
+        330,
+        500,
+        740
+      ]
+    },
+    "ship_speed": {
+      "equipment": "ship",
+      "unlock_after_example_stage": 0,
+      "prices": [
+        100,
+        170,
+        280,
+        430,
+        630
+      ]
+    }
+  },
+  "example_stages": [
+    {
+      "stage": 0,
+      "quote": 240,
+      "first_bonus": 60,
+      "primary": "beam_1_effect",
+      "secondary": "ship_fuel"
+    },
+    {
+      "stage": 1,
+      "quote": 280,
+      "first_bonus": 80,
+      "primary": "beam_1_efficiency",
+      "secondary": "ship_hull"
+    },
+    {
+      "stage": 2,
+      "quote": 320,
+      "first_bonus": 100,
+      "primary": "beam_3_effect",
+      "secondary": "beam_2_effect"
+    },
+    {
+      "stage": 3,
+      "quote": 360,
+      "first_bonus": 120,
+      "primary": "beam_4_efficiency",
+      "secondary": "beam_5_efficiency"
+    },
+    {
+      "stage": 4,
+      "quote": 400,
+      "first_bonus": 120,
+      "primary": "beam_4_effect",
+      "secondary": "beam_5_effect"
+    },
+    {
+      "stage": 5,
+      "quote": 440,
+      "first_bonus": 140,
+      "primary": "ship_efficiency",
+      "secondary": "ship_fuel"
+    },
+    {
+      "stage": 6,
+      "quote": 480,
+      "first_bonus": 160,
+      "primary": "beam_0_efficiency",
+      "secondary": "beam_0_effect"
+    },
+    {
+      "stage": 7,
+      "quote": 520,
+      "first_bonus": 180,
+      "primary": "beam_0_efficiency",
+      "secondary": "beam_0_effect"
+    },
+    {
+      "stage": 8,
+      "quote": 580,
+      "first_bonus": 200,
+      "primary": "ship_fuel",
+      "secondary": "ship_efficiency"
+    },
+    {
+      "stage": 9,
+      "quote": 640,
+      "first_bonus": 220,
+      "primary": "beam_6_effect",
+      "secondary": "beam_6_efficiency"
+    },
+    {
+      "stage": 10,
+      "quote": 700,
+      "first_bonus": 240,
+      "primary": "beam_6_effect",
+      "secondary": "beam_6_efficiency"
+    },
+    {
+      "stage": 11,
+      "quote": 760,
+      "first_bonus": 260,
+      "primary": "ship_efficiency",
+      "secondary": "ship_fuel"
+    },
+    {
+      "stage": 12,
+      "quote": 820,
+      "first_bonus": 280,
+      "primary": "beam_7_effect",
+      "secondary": "beam_7_efficiency"
+    },
+    {
+      "stage": 13,
+      "quote": 900,
+      "first_bonus": 300,
+      "primary": "beam_7_effect",
+      "secondary": "beam_7_efficiency"
+    },
+    {
+      "stage": 14,
+      "quote": 980,
+      "first_bonus": 320,
+      "primary": "ship_fuel",
+      "secondary": "ship_hull"
+    },
+    {
+      "stage": 15,
+      "quote": 1060,
+      "first_bonus": 340,
+      "primary": "beam_7_effect",
+      "secondary": "beam_7_efficiency"
+    },
+    {
+      "stage": 16,
+      "quote": 1140,
+      "first_bonus": 360,
+      "primary": "beam_7_effect",
+      "secondary": "beam_7_efficiency"
+    },
+    {
+      "stage": 17,
+      "quote": 1220,
+      "first_bonus": 380,
+      "primary": "beam_7_effect",
+      "secondary": "beam_7_efficiency"
+    },
+    {
+      "stage": 18,
+      "quote": 1300,
+      "first_bonus": 400,
+      "primary": "beam_1_effect",
+      "secondary": "beam_1_efficiency"
+    },
+    {
+      "stage": 19,
+      "quote": 1380,
+      "first_bonus": 420,
+      "primary": "ship_efficiency",
+      "secondary": "beam_6_effect"
+    },
+    {
+      "stage": 20,
+      "quote": 1460,
+      "first_bonus": 440,
+      "primary": "ship_hull",
+      "secondary": "beam_6_efficiency"
+    }
+  ],
+  "example_horizon_is_not_campaign_stage_limit": true,
+  "quality_cases": [
+    1,
+    0.8,
+    0.6,
+    0.4
+  ]
+}
