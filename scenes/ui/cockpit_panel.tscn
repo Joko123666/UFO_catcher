@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="StyleBox" path="res://assets/ui/themes/cockpit_panel.tres" id="1"]
+
+[node name="CockpitPanel" type="PanelContainer"]
+theme_override_styles/panel = ExtResource("1")

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "first_contact",
+      "title": "관제 연결",
+      "trigger": "before_stage",
+      "stage_id": "tutorial",
+      "enabled": true,
+      "once": true,
+      "skip_if_stage_cleared": true,
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "통신 양호. 첫 회수 임무를 준비합니다.",
+          "portrait": "res://assets/ui/alien_pilot_portrait.png"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "W/A/S/D로 장애물을 피해 회수 지점까지 이동하세요.",
+          "portrait": "res://assets/ui/alien_pilot_portrait.png"
+        }
+      ]
+    },
+    {
+      "id": "recovery_report_example",
+      "title": "회수 보고 예시",
+      "trigger": "after_clear",
+      "stage_id": "resort",
+      "enabled": false,
+      "once": true,
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "회수 보고를 수신했습니다.",
+          "sound": "res://assets/audio/event_signal.wav"
+        },
+        {
+          "type": "image",
+          "image": "res://assets/ui/flight/recovery.svg",
+          "text": "회수 기록 전송 완료"
+        },
+        {
+          "type": "wait",
+          "duration": 0.5
+        },
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "다음 임무에서 연결하겠습니다."
+        }
+      ]
+    },
+    {
+      "id": "transmission_scene_example",
+      "title": "커스텀 씬 예시",
+      "trigger": "manual",
+      "stage_id": "",
+      "enabled": false,
+      "once": false,
+      "steps": [
+        {
+          "type": "scene",
+          "scene": "res://scenes/events/transmission_example.tscn",
+          "text": "통신 동기화"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "연결 완료."
+        }
+      ]
+    },
+    {
+      "id": "earth_collection_return",
+      "title": "지구 관측 종료",
+      "trigger": "after_clear",
+      "stage_id": "anti_advanced",
+      "enabled": true,
+      "once": true,
+      "steps": [
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "portrait": "res://assets/ui/alien_pilot_portrait.png",
+          "text": "마지막 화물까지 도착했다. 그런데 왜 젖소가 운전석에 앉아 있지?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "관제",
+          "text": "지구 관측 임무 종료. 회수 기록은 임무 화면의 G 키로 확인할 수 있다."
+        }
+      ]
+    }
+  ]
+}

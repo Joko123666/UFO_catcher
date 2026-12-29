@@ -1,0 +1,111 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/cockpit_screen.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cockpit_panel.tscn" id="2"]
+
+[node name="DialogueWindow" instance=ExtResource("1")]
+
+[node name="Panel" parent="." instance=ExtResource("2")]
+offset_left = 160.0
+offset_top = 110.0
+offset_right = 1760.0
+offset_bottom = 970.0
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4745098, 0.92941177, 0.7921569, 1)
+theme_override_font_sizes/font_size = 30
+text = "관제 통신"
+autowrap_mode = 3
+
+[node name="Counter" type="Label" parent="Panel/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6392157, 0.7647059, 0.8039216, 1)
+theme_override_font_sizes/font_size = 22
+text = "1 / 1"
+horizontal_alignment = 2
+
+[node name="Preview" type="Label" parent="Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8156863, 0.47058824, 1)
+theme_override_font_sizes/font_size = 22
+text = "미리보기 · 기록 제외"
+autowrap_mode = 3
+
+[node name="Art" type="TextureRect" parent="Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SceneSlot" type="Control" parent="Panel/Content"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="HBoxContainer" parent="Panel/Content"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="Portrait" type="TextureRect" parent="Panel/Content/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 260)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Speech" type="VBoxContainer" parent="Panel/Content/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Speaker" type="Label" parent="Panel/Content/Body/Speech"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4745098, 0.92941177, 0.7921569, 1)
+theme_override_font_sizes/font_size = 28
+text = "관제"
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Content/Body/Speech"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Text" type="Label" parent="Panel/Content/Body/Speech/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9098039, 0.9607843, 0.9529412, 1)
+theme_override_font_sizes/font_size = 32
+text = "통신 내용을 표시합니다."
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6392157, 0.7647059, 0.8039216, 1)
+theme_override_font_sizes/font_size = 22
+text = "Enter / Space 다음 · Esc 건너뛰기 · ↑↓ 스크롤"
+autowrap_mode = 3
