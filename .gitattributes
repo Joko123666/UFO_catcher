@@ -1,2 +1,6 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+
+# Godot 4.8 writes an empty line after [params] for these Image imports.
+assets/sprites/earth_cargo.png.import whitespace=-blank-at-eof
+assets/sprites/field_props.png.import whitespace=-blank-at-eof
