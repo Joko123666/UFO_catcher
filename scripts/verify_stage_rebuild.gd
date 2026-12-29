@@ -12,6 +12,63 @@ func stage_shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	check(root.get_texture().get_image().save_png(stage_output + "/" + name + ".png") == OK, "Screenshot " + name)
 
+func check_preset_input(setup: Node) -> void:
+	var picker: OptionButton = setup.preset_picker
+	var popup := picker.get_popup()
+	picker.grab_focus()
+	# One long press must not open and immediately confirm the current row.
+	for phase in ["press", "repeat", "release"]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_ENTER
+		event.physical_keycode = KEY_ENTER
+		event.pressed = phase != "release"
+		event.echo = phase == "repeat"
+		root.push_input(event)
+	check(popup.visible and picker.has_focus(), "Held Enter opens the layout picker once")
+	if failures:
+		return
+	# A real window can take focus back on its first rendered frame.
+	await settle()
+	key(KEY_HOME)
+	check(popup.visible and popup.get_focused_item() == 0, "Home targets the layout popup after startup")
+	if failures:
+		return
+	key(KEY_ESCAPE)
+	await settle()
+	check(not popup.visible and picker.has_focus(), "Esc returns focus to the layout picker")
+	key(KEY_DOWN)
+	check(setup.obstacle_picker.has_focus() and not popup.visible, "After cancel the arrow navigates the form")
+	picker.grab_focus()
+	key(KEY_ENTER)
+	await settle()
+	key(KEY_HOME)
+	key(KEY_DOWN)
+	key(KEY_DOWN)
+	check(popup.get_focused_item() == 2, "Layout cursor reaches stage 2")
+	if failures:
+		return
+	# Simulate a popup dismissed outside, without confirmation or Escape.
+	popup.hide()
+	await settle()
+	key(KEY_DOWN)
+	check(popup.visible and popup.get_focused_item() == 3, "Resume at the last row and apply the first arrow once")
+	if failures:
+		return
+	key(KEY_DOWN)
+	key(KEY_ENTER)
+	await settle()
+	check(picker.selected == 4 and setup.features.get("layout_stage", -1) == 3 and not setup.angle_pickers[1].get_popup().visible, "Interrupted navigation confirms stage 4 only")
+	key(KEY_DOWN)
+	check(setup.obstacle_picker.has_focus() and not popup.visible, "After confirmation the arrow navigates the form")
+
+func stop_failed_setup(scene: Node) -> void:
+	var focus := root.gui_get_focus_owner()
+	push_error("Preset setup failed. Focus=%s mode=%s features=%s" % [focus, scene.ui_mode, scene.sandbox_features])
+	await scene.feedback.shutdown()
+	scene.queue_free()
+	await process_frame
+	quit(1)
+
 func run_checks() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(stage_output))
 	var catalog: Array = Data.STAGE_CONFIGS.duplicate(true)
@@ -92,6 +149,12 @@ func run_checks() -> void:
 	check(not setup.features.wind and setup.features.layout_stage == 5, "Wind can be disabled independently on a windy layout")
 	setup._apply_preset(0)
 	check(not setup.feature_toggles.wind.disabled, "Free configuration always allows wind")
+	await check_preset_input(setup)
+	if failures:
+		await stop_failed_setup(scene)
+		return
+	setup.preset_picker.select(0)
+	setup._apply_preset(0)
 	setup.preset_picker.grab_focus()
 	key(KEY_ENTER)
 	await settle()
@@ -101,6 +164,9 @@ func run_checks() -> void:
 	key(KEY_ENTER)
 	await settle()
 	check(setup.features.get("layout_stage", -1) == 3 and setup.count == Data.STAGE_CONFIGS[3].target_types.size(), "Keyboard preset selects stage 4 with its objects")
+	if failures:
+		await stop_failed_setup(scene)
+		return
 	for size in [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1920, 1080)]:
 		root.size = size
 		await settle()
@@ -110,13 +176,17 @@ func run_checks() -> void:
 	setup.start_button.grab_focus()
 	key(KEY_ENTER)
 	await settle()
-	check(scene.recovery_practice and scene.stage_phase == Data.PHASE_RECOVERY and scene.custom_stage.obstacles == Data.STAGE_CONFIGS[3].obstacles and scene.wind_areas.is_empty(), "Keyboard starts selected layout with independent switches")
+	check(scene.recovery_practice and scene.stage_phase == Data.PHASE_RECOVERY and scene.custom_stage.get("obstacles") == Data.STAGE_CONFIGS[3].obstacles and scene.wind_areas.is_empty(), "Keyboard starts selected layout with independent switches")
+	if failures:
+		await stop_failed_setup(scene)
+		return
 	check(scene.ufo.position == Vector2(float(Data.STAGE_CONFIGS[3].get("anchor_x",Rules.stage_corridor_center(3,1440))),Data.UFO_Y), "Test recovery anchor matches stage 4")
 	for node in scene.get_children():
 		if node is StaticBody2D and node.get_meta("blocks_beam", false):
 			check(node.z_index > 2, "Shield draws above wind images")
 	key(KEY_R)
-	check(scene.custom_stage.sandbox_features.layout_stage == 3 and not scene.custom_stage.sandbox_features.wind, "R preserves preset and environment switches")
+	var restored: Dictionary = scene.custom_stage.get("sandbox_features", {})
+	check(restored.get("layout_stage", -1) == 3 and not restored.get("wind", true), "R preserves preset and environment switches")
 	key(KEY_ESCAPE)
 	scene._open_test_setup()
 	check(scene.sandbox_setup.preset_picker.selected == 4 and not scene.sandbox_setup.features.wind, "Reopening configuration restores preset selection")

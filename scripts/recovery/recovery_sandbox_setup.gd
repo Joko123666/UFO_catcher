@@ -17,6 +17,7 @@ var ui: Control
 var count_picker: OptionButton
 var obstacle_picker: OptionButton
 var preset_picker: OptionButton
+var _preset_cursor := -1
 var cards: Array[Control] = []
 var type_pickers: Array[OptionButton] = []
 var mass_pickers: Array[OptionButton] = []
@@ -51,6 +52,13 @@ func setup(target_textures: Array[Texture2D], menu_theme: Theme, selection: Arra
 	_label("자유 구성", Vector2(240, 60), Vector2(710, 60), 38)
 	_label("배치", Vector2(950, 80), Vector2(225, 42), 23)
 	preset_picker = _picker(Vector2(1185, 70), Vector2(495, 52))
+	# Opening on key-down lets a held Enter immediately confirm the first row.
+	preset_picker.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+	var popup := preset_picker.get_popup()
+	popup.about_to_popup.connect(func(): _preset_cursor = preset_picker.selected)
+	popup.window_input.connect(_track_preset_input)
+	popup.index_pressed.connect(func(_index: int): _preset_cursor = -1)
+	preset_picker.focus_exited.connect(func(): _preset_cursor = -1)
 	preset_picker.add_item(TestObjects.FREE_LAYOUT)
 	for stage in TestObjects.Data.STAGE_CONFIGS:
 		preset_picker.add_item(stage.title)
@@ -244,11 +252,36 @@ func _refresh() -> void:
 	selection_changed.emit(get_selection())
 
 
+func _track_preset_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed:
+		return
+	var popup := preset_picker.get_popup()
+	if event.is_action_pressed(&"ui_cancel"):
+		_preset_cursor = -1
+	elif popup.visible and popup.get_focused_item() >= 0:
+		_preset_cursor = popup.get_focused_item()
+
+
 func handle_key(event: InputEventKey) -> bool:
 	# Let native OptionButton popups own their navigation and Escape first.
 	for picker in [count_picker, obstacle_picker, preset_picker] + type_pickers + mass_pickers + angle_pickers:
 		if picker.get_popup().visible:
 			return false
+	# An embedded popup can disappear without a selection or Escape. Resume
+	# only while the same picker owns focus, before arrows reach the form.
+	if _preset_cursor >= 0 and preset_picker.has_focus():
+		var cursor := _preset_cursor
+		_preset_cursor = -1
+		if event.keycode in [KEY_HOME, KEY_END, KEY_UP, KEY_DOWN, KEY_PAGEUP, KEY_PAGEDOWN]:
+			var popup := preset_picker.get_popup()
+			preset_picker.show_popup()
+			if popup.visible:
+				popup.set_focused_item(cursor)
+				# Route this first key through the embedded window like the rest.
+				get_viewport().push_input(event)
+			return true
+		if event.keycode == KEY_ESCAPE:
+			return true
 	if event.keycode == KEY_ESCAPE:
 		closed.emit()
 		return true
