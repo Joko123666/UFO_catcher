@@ -1,7 +1,8 @@
 param(
     [string]$GodotPath = $env:UFO_GODOT_PATH,
     [switch]$CaptureScreenshots,
-    [ValidateRange(1, 3600)][int]$TimeoutSeconds = 120
+    [ValidateRange(1, 3600)][int]$TimeoutSeconds = 120,
+    [switch]$EditorOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,7 +26,10 @@ function Invoke-GodotCheck {
     $errors = @($lines | Where-Object { $_ -match 'SCRIPT ERROR|ERROR:' })
     if ($code -ne 0) {
         $lines | Write-Output
-        throw "$Name failed with exit code $code."
+        throw "$Name failed with exit code $code ($($result.ExitCodeHex)). Logs: $($result.StatusPath)"
+    }
+    if ($Name -in @('Import', 'Editor') -and ($lines -match 'Scan thread aborted')) {
+        throw "$Name ended during the filesystem scan. Logs: $($result.StderrPath)"
     }
     if ($ExpectedCorruptSave) {
         $expected = @($errors | Where-Object { $_ -match '^ERROR: ConfigFile parse error at user://ui_ux_test_[0-9]+\.cfg:0: Unexpected EOF while parsing simple tag\.$' })
@@ -48,8 +52,17 @@ function Invoke-GodotCheck {
     $lines | Where-Object { $_ -match '^PLAYTHROUGH:' } | Write-Output
 }
 
-Invoke-GodotCheck -Name 'Import' -Arguments @('--headless', '--editor', '--path', $projectRoot, '--quit')
+# Import first. A frame count alone can expire while the editor generates
+# previews on a fast GPU. Pace this editor check only, not gameplay tests.
+Invoke-GodotCheck -Name 'Import' -Arguments @('--headless', '--import', '--path', $projectRoot)
+if ($EditorOnly -or $CaptureScreenshots) {
+    Invoke-GodotCheck -Name 'Editor' -Arguments @('--editor', '--path', $projectRoot, '--max-fps', '30', '--quit-after', '360')
+}
 Invoke-GodotCheck -Name 'Startup' -Arguments @('--headless', '--path', $projectRoot, '--quit-after', '2')
+if ($EditorOnly) {
+    Write-Output "EDITOR VALIDATION: PASS ($script:godotChecks Godot checks). Logs: $logDirectory"
+    return
+}
 & (Join-Path $PSScriptRoot 'verify_validation_tools.ps1') -GodotPath $GodotPath
 
 # Current campaign contracts replace historical six-stage/three-rank policies.

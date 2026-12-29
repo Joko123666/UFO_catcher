@@ -70,6 +70,17 @@ func run() -> void:
     missing.queue_free()
     quit()
 '@ | Set-Content -LiteralPath $probe -Encoding utf8
+function Assert-ProcessStatus {
+    param($Result, [bool]$ExpectedTimeout, [int]$ExpectedCode = 0)
+    $saved = Get-Content -LiteralPath $Result.StatusPath -Raw | ConvertFrom-Json
+    if ($Result.TimedOut -ne $ExpectedTimeout -or $saved.TimedOut -ne $ExpectedTimeout -or
+        $saved.ExitCode -ne $Result.ExitCode -or
+        $saved.ExitCodeHex -ne ('0x{0:X8}' -f $Result.ExitCode) -or
+        (-not $ExpectedTimeout -and $saved.ExitCode -ne $ExpectedCode)) {
+        throw "Unexpected process status: $($Result.StatusPath)"
+    }
+}
+
 $timer = [Diagnostics.Stopwatch]::StartNew()
 $result = Invoke-ProjectGodotProcess -GodotPath $GodotPath -Arguments @('--headless','--path',$projectRoot,'--script',$probe) -Name 'timeout_probe' -LogDirectory $fixtureRoot -TimeoutSeconds 2
 $timer.Stop()
@@ -78,6 +89,18 @@ if (-not $result.TimedOut -or $timer.Elapsed.TotalSeconds -gt 12 -or
     -not (@($result.Lines | Where-Object { $_ -match 'SCRIPT ERROR' }).Count -gt 0)) {
     throw "Timeout did not stop the hung check and preserve its output. Logs: $fixtureRoot"
 }
+Assert-ProcessStatus $result $true
 $normal = Invoke-ProjectGodotProcess -GodotPath $GodotPath -Arguments @('--version') -Name 'normal_exit' -LogDirectory $fixtureRoot -TimeoutSeconds 10
 if ($normal.TimedOut -or $normal.ExitCode -ne 0 -or -not (Test-ProjectGodotVersion -Version ($normal.Lines -join '').Trim())) { throw 'Normal process completion failed.' }
-Write-Output "VALIDATION_TOOLS_CHECKS: PASS ($caseCount trace cases, timeout and normal exit)"
+Assert-ProcessStatus $normal $false 0
+
+# A process can return a failure status without emitting any error text.
+$silent = Join-Path $fixtureRoot 'exit_probe.gd'
+@'
+extends SceneTree
+func _initialize() -> void:
+    quit(23)
+'@ | Set-Content -LiteralPath $silent -Encoding utf8
+$failure = Invoke-ProjectGodotProcess -GodotPath $GodotPath -Arguments @('--headless','--path',$projectRoot,'--script',$silent) -Name 'nonzero_exit' -LogDirectory $fixtureRoot -TimeoutSeconds 30
+Assert-ProcessStatus $failure $false 23
+Write-Output "VALIDATION_TOOLS_CHECKS: PASS ($caseCount trace cases, timeout, normal and nonzero exit)"

@@ -158,6 +158,7 @@ UI 문구의 기본 기준은 [UI 텍스트 지침](docs/ui_text_guidelines.md)�
 
 ```powershell
 .\scripts\run_project.ps1
+.\scripts\validate_project.ps1 -EditorOnly
 .\scripts\validate_project.ps1
 .\scripts\validate_project.ps1 -CaptureScreenshots
 .\scripts\export_windows.ps1
@@ -166,6 +167,10 @@ UI 문구의 기본 기준은 [UI 텍스트 지침](docs/ui_text_guidelines.md)�
 Godot는 PATH, 데스크톱, WinGet 설치 경로에서 찾는다. 자동으로 찾지 못하면 `-GodotPath '설치된 실행 파일의 전체 경로'`를 전달하거나 `UFO_GODOT_PATH` 환경 변수에 지정한다. Windows 실행 파일을 만들려면 [4.8 stable 내보내기 템플릿](https://godotengine.org/download/archive/4.8-stable/)이 필요하다.
 
 검증 프로세스마다 기본 120초의 실제 시간 제한을 적용한다. 렌더링 오브젝트 회수처럼 여러 입력 시나리오를 이어 실행하는 검사가 제한을 넘으면 `-TimeoutSeconds 300`처럼 조정한다. 시간 초과 시 해당 프로세스와 자식만 종료하며 부분 로그를 `build/validation`에 보존한다. 빈 추적 폴더·필수 필드 누락·잘못된 이벤트를 거부하는 검사와 시간 초과 재현 검사도 기본 검증에 포함한다. 렌더링 입력 검사는 다른 Godot 실행과 겹치지 않게 순차 실행한다.
+
+`-EditorOnly`는 리소스 임포트, 화면이 있는 편집기 실행, 게임 기동만 순서대로 검사한다. 새 클론에서는 실행 전에 프로젝트를 열지 않아야 첫 임포트까지 확인할 수 있다. 기본 검증은 `--headless --import`로 임포트가 끝날 때까지 기다린다. `-CaptureScreenshots`에도 편집기 실행 검사가 포함된다.
+
+Windows에서 첫 임포트 직후 편집기를 자동으로 빨리 종료할 때 오류 메시지 없이 접근 위반이 발생한 사례가 있다. 편집기 자동 검사에만 `--max-fps 30 --quit-after 360`을 적용해 초기화와 미리보기 생성 시간을 확보한다. 일반 편집기 사용 시에는 자동 종료 옵션을 붙이지 않는다. 실패하면 같은 이름의 `*.status.log`에서 종료 코드, 소요 시간, 시간 초과 여부를 확인한다.
 
 기본 검증은 규칙·물리·종료 조건·저장 이행·필드 수명·관찰·키보드·UI를 확인한다. 현재 캠페인의 해금/가격/기존 저장 검사와 15개 임무 프리셋도 포함한다. -CaptureScreenshots는 초기 장비·정비·스크롤 목록과 조작 화면을 추가 저장한다. 손상 저장 파싱과 저장 실패 경로는 예상 실패로 확인한다.
 
