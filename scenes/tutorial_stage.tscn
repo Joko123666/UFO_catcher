@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/recovery_prototype.tscn" id="1"]
+
+[node name="TutorialStage" instance=ExtResource("1")]
+boot_to_training = true

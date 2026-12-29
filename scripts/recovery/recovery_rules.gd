@@ -18,33 +18,6 @@ static func stage_corridor_center(stage_index: int, play_width: float) -> float:
 	return clampf(play_width * 0.5 + offset, 260.0, play_width - 260.0)
 
 
-static func phase_safe_half_width(stage_index: int, is_escape_phase: bool) -> float:
-	var width := 310.0 - float(stage_index) * 28.0
-	if is_escape_phase:
-		width -= 30.0
-	return clampf(width, 190.0, 330.0)
-
-
-static func corridor_danger(ufo_x: float, center: float, safe_half_width: float, play_width: float) -> float:
-	var distance := absf(ufo_x - center)
-	var danger_width := maxf(1.0, play_width * 0.5 - safe_half_width)
-	return clampf((distance - safe_half_width) / danger_width, 0.0, 1.0)
-
-
-static func update_entry_observation(
-	current: float,
-	danger: float,
-	gain_per_second: float,
-	decay_per_second: float,
-	delta: float
-) -> float:
-	return clampf(
-		current + danger * gain_per_second * delta - (1.0 - danger) * decay_per_second * delta,
-		0.0,
-		100.0
-	)
-
-
 static func find_failure_reason(
 	fuel: float,
 	ufo_hull: float,
@@ -152,3 +125,26 @@ static func calculate_result(
 
 static func _is_recovered(target_recovered: Array[bool], index: int) -> bool:
 	return index >= 0 and index < target_recovered.size() and target_recovered[index]
+
+
+static func damage_percent_text(percent: float) -> String:
+	if percent > 0.0 and percent < 0.05:
+		return "0.1% 미만"
+	return "%.1f%%" % maxf(0.0, percent)
+
+
+static func perfect_failure_reasons(success: bool, states: Array, escape_integrity: float) -> Array[String]:
+	var reasons: Array[String] = []
+	if not success:
+		reasons.append("임무 미완료")
+	for i in range(states.size()):
+		var state = states[i]
+		if not state.recovered:
+			reasons.append("대상 %d 미회수" % (i + 1))
+		if state.health < state.max_health - PERFECT_HEALTH_EPSILON:
+			var source := " · ".join(state.damage_sources) if not state.damage_sources.is_empty() else "대상 손상"
+			reasons.append("대상 %d 손상 %s (%s)" % [i + 1, damage_percent_text((1.0 - state.health / state.max_health) * 100.0), source])
+	if escape_integrity < PERFECT_ESCAPE_INTEGRITY:
+		# Floor here so a value just below 99 never appears to satisfy the threshold.
+		reasons.append("이탈 보존율 %.2f%% < 99%% (장애물 충돌)" % (floorf(escape_integrity * 100.0) / 100.0))
+	return reasons

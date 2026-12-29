@@ -1,5 +1,7 @@
 extends Node2D
 
+const ShapeBounds := preload("res://scripts/recovery/recovery_shape_bounds.gd")
+
 signal target_damaged(index: int, health: float, message: String)
 signal ufo_damage_requested(amount: float)
 
@@ -26,6 +28,7 @@ var damage_debris: Array[Dictionary] = []
 var damage_ripples: Array[Dictionary] = []
 var damage_screen_flash := 0.0
 var damage_screen_flash_color := Color(1.0, 0.42, 0.18, 0.0)
+var hull_probe := RectangleShape2D.new()
 
 
 func setup(next_ufo: Node2D, next_target_states: Array[RecoveryTargetState], next_play_size: Vector2) -> void:
@@ -79,9 +82,10 @@ func damage_target(index: int, amount: float, reason: String, effect_kind := "im
 		return
 
 	var state: RecoveryTargetState = target_states[index]
-	var destroyed := state.apply_damage(amount, DAMAGE_FEEDBACK_DURATION)
+	var destroyed := state.apply_damage(amount, DAMAGE_FEEDBACK_DURATION, reason)
 	var data: Dictionary = RECOVERY_OBJECTS[state.type_index]
-	var message := "내구도 소모: %s - %s %.1f 감소" % [data["label"], reason, amount]
+	var loss := "미세 손상" if amount < 0.05 else "%.1f 감소" % amount
+	var message := "내구도 소모: %s - %s %s" % [data["label"], reason, loss]
 	target_damaged.emit(index, state.health, message)
 	if amount >= 0.1 and state.is_body_valid():
 		var origin := effect_position
@@ -232,8 +236,10 @@ func apply_ufo_hull_collision(zone_rect: Rect2) -> void:
 				continue
 
 			var target_body := state.body
-			var impact := maxf(target_body.linear_velocity.length(), UFO_HULL_DAMAGE_SPEED)
 			var data: Dictionary = RECOVERY_OBJECTS[state.type_index]
+			if data.get("earth_object", false) and not _touches_hull(target_body, damage_rect):
+				continue
+			var impact := maxf(target_body.linear_velocity.length(), UFO_HULL_DAMAGE_SPEED)
 			var target_damage := (6.0 + maxf(0.0, impact - UFO_HULL_DAMAGE_SPEED) * 0.045) * float(data["fragility"])
 			var impact_direction := -target_body.linear_velocity.normalized()
 			var target_size: Vector2 = data["size"]
@@ -245,15 +251,27 @@ func apply_ufo_hull_collision(zone_rect: Rect2) -> void:
 			break
 
 
-func handle_target_body_entered(body: Node, damaged_target: RigidBody2D) -> void:
+func _touches_hull(body: RigidBody2D, rect: Rect2) -> bool:
+	# Bounds can overlap a ship corner even when it fits in a gap between parts.
+	hull_probe.size = rect.size
+	var pose := Transform2D(0.0, rect.get_center())
+	for child in body.get_children():
+		if child is CollisionShape2D and not child.disabled and child.shape != null:
+			if hull_probe.collide(pose, child.shape, child.global_transform):
+				return true
+	return false
+
+
+func handle_impact(body: Node, damaged_target: RigidBody2D, impact: float, normal: Vector2, contact_position: Vector2) -> void:
 	var target_index := get_target_index(damaged_target)
 	if target_index < 0 or target_index >= target_states.size() or target_states[target_index].recovered:
 		return
 
-	var impact := damaged_target.linear_velocity.length()
+	const CargoBody := preload("res://scripts/recovery/recovery_cargo_body.gd")
 	var state: RecoveryTargetState = target_states[target_index]
 	var data: Dictionary = RECOVERY_OBJECTS[state.type_index]
-	var damage := maxf(0.0, impact - 95.0) * 0.04 * float(data["fragility"])
+	var damage := maxf(0.0, impact - CargoBody.SAFE_SPEED) * 0.04 * float(data["fragility"])
+	damage *= float(body.get_meta("contact_damage_scale", 1.0))
 	if body.is_in_group("hazard"):
 		damage *= float(body.get_meta("damage_multiplier", 1.6))
 
@@ -264,10 +282,7 @@ func handle_target_body_entered(body: Node, damaged_target: RigidBody2D) -> void
 	if body.is_in_group("hazard"):
 		reason += " / 위험물 배율"
 		effect_kind = "hazard"
-	var incoming_direction := damaged_target.linear_velocity.normalized()
-	var object_size: Vector2 = data["size"]
-	var contact_position := damaged_target.global_position + incoming_direction * maxf(object_size.x, object_size.y) * 0.68
-	damage_target(target_index, damage, reason, effect_kind, -incoming_direction, contact_position)
+	damage_target(target_index, damage, reason, effect_kind, normal, contact_position)
 
 
 func get_target_world_bounds(index: int) -> Rect2:
@@ -277,6 +292,8 @@ func get_target_world_bounds(index: int) -> Rect2:
 	var state: RecoveryTargetState = target_states[index]
 	var target_body := state.body
 	var data: Dictionary = RECOVERY_OBJECTS[state.type_index]
+	if data.get("test_object", false) or data.get("earth_object",false):
+		return ShapeBounds.world_bounds(target_body)
 	var size: Vector2 = data["size"]
 	var half := size * 0.5
 	var corners := [
@@ -309,6 +326,19 @@ func get_ufo_damage_rects() -> Array[Rect2]:
 		Rect2(center + Vector2(-430.0, -35.0), Vector2(860.0, 220.0)),
 		Rect2(center + EMITTER_PIVOT_OFFSET + Vector2(-58.0, 24.0), Vector2(116.0, 98.0)),
 	]
+
+
+func get_lift_clearance(body: RigidBody2D, zone_rect: Rect2) -> float:
+	var index := get_target_index(body)
+	if index < 0 or index >= target_states.size(): return INF
+	var bounds := get_target_world_bounds(index)
+	# The intake is deliberately open. Safety does not block final recovery.
+	if is_in_recovery_intake(bounds, zone_rect): return INF
+	var clearance := INF
+	for hull in get_ufo_damage_rects():
+		if bounds.end.x > hull.position.x and bounds.position.x < hull.end.x and bounds.get_center().y > hull.end.y:
+			clearance = minf(clearance, bounds.position.y - hull.end.y)
+	return clearance
 
 
 func bounce_target_from_ufo(target_body: RigidBody2D, source_rect: Rect2) -> void:
@@ -352,9 +382,7 @@ func separate_target_from_rect(target_body: RigidBody2D, source_rect: Rect2) -> 
 
 
 func get_target_index(body: Node) -> int:
-	if body == null or not body.has_meta("target_index"):
-		return -1
-	return int(body.get_meta("target_index"))
+	return RecoveryTargetState.current_index(body, target_states)
 
 
 func _draw() -> void:

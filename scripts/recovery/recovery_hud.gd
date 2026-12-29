@@ -1,7 +1,13 @@
 extends CanvasLayer
 
+const Guidance := preload("res://scripts/recovery/recovery_ui_guidance.gd")
+const Scenes := preload("res://scripts/recovery/recovery_ui_scenes.gd")
+const UI := preload("res://scripts/recovery/recovery_ui_style.gd")
+
 const RecoveryData := preload("res://scripts/recovery/recovery_data.gd")
 const RecoveryVisuals := preload("res://scripts/recovery/recovery_visuals.gd")
+const RecoveryViewState := preload("res://scripts/recovery/recovery_view_state.gd")
+const Observation := preload("res://scripts/recovery/recovery_observation_controller.gd")
 
 const PHASE_ENTRY := 0
 const PHASE_RECOVERY := 1
@@ -35,6 +41,14 @@ var wind_strength_value_label: Label
 var beam_color_chip: ColorRect
 var beam_slot_panels: Array[PanelContainer] = []
 var beam_slot_labels: Array[Label] = []
+var help_label: Label
+var beam_slots: GridContainer
+var power_row: HBoxContainer
+var fuel_marker: ColorRect
+var cargo_title: Label
+
+var phase_label: Label
+
 var power_pips: Array[ColorRect] = []
 
 
@@ -49,29 +63,21 @@ func setup(
 	target_textures = loaded_target_textures
 
 	var info_panel := Control.new()
+	info_panel.theme = UI.theme()
 	info_panel.name = "InfoPanel"
 	info_panel.position = Vector2(info_x, 0.0)
 	info_panel.size = Vector2(info_width, screen_size.y)
 	add_child(info_panel)
 
-	var panel_bg := ColorRect.new()
-	panel_bg.color = Color(0.055, 0.075, 0.105, 0.96)
-	panel_bg.size = info_panel.size
-	info_panel.add_child(panel_bg)
-
-	var divider := ColorRect.new()
-	divider.color = Color(0.22, 0.7, 0.85, 0.85)
-	divider.position = Vector2(-2.0, 0.0)
-	divider.size = Vector2(2.0, screen_size.y)
-	info_panel.add_child(divider)
-
-	var portrait := TextureRect.new()
-	portrait.texture = alien_texture
-	portrait.position = Vector2(20.0, 20.0)
-	portrait.size = Vector2(440.0, 220.0)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	info_panel.add_child(portrait)
+	var frame := (Scenes.FRAME.instantiate() as Control)
+	frame.compact = true
+	frame.size = info_panel.size
+	info_panel.add_child(frame)
+	phase_label = Label.new()
+	phase_label.position = Vector2(36, 42)
+	phase_label.add_theme_font_size_override("font_size", 28)
+	phase_label.add_theme_color_override("font_color", UI.MUTED)
+	info_panel.add_child(phase_label)
 
 	_build_mission_panel(info_panel, wind_fan_texture)
 	_build_ship_panel(info_panel)
@@ -81,33 +87,41 @@ func mark_static_dirty() -> void:
 	static_revision += 1
 
 
-func update_view(state: Dictionary) -> void:
+func update_view(state: RecoveryViewState) -> void:
 	if fuel_bar == null:
 		return
 
-	var fuel := float(state.get("fuel", 0.0))
-	var hull := float(state.get("hull", 0.0))
-	var target_health := float(state.get("target_health", 0.0))
-	var target_max_health := float(state.get("target_max_health", 100.0))
+	var fuel := state.fuel
+	var hull := state.ufo_hull
+	var target_health := state.target_health
+	var target_max_health := state.target_max_health
+	fuel_bar.max_value = maxf(state.fuel_capacity, 1.0)
 	fuel_bar.value = fuel
+	var reserve_ratio := clampf(state.minimum_fuel_line / fuel_bar.max_value, 0.0, 1.0)
+	fuel_marker.anchor_left = reserve_ratio
+	fuel_marker.anchor_right = reserve_ratio
+	hull_bar.max_value = state.max_hull
 	hull_bar.value = hull
 	health_bar.max_value = target_max_health
 	health_bar.value = target_health
-	fuel_value_label.text = "%.0f%%" % fuel
-	hull_value_label.text = "%.0f%%" % hull
+	hull_value_label.text = "%.0f / %.0f" % [hull, state.max_hull]
 	health_value_label.text = "%.0f/%.0f" % [target_health, target_max_health]
 
-	var selected_beam := clampi(int(state.get("selected_beam", 0)), 0, RecoveryData.BEAMS.size() - 1)
+	var selected_beam := clampi(state.selected_beam, 0, RecoveryData.BEAMS.size() - 1)
 	var beam: Dictionary = RecoveryData.BEAMS[selected_beam]
-	var target_data: Dictionary = state.get("target_data", RecoveryData.RECOVERY_OBJECTS[0])
-	var stage: Dictionary = state.get("stage", {})
-	var phase := int(state.get("phase", PHASE_ENTRY))
-	var power_index := int(state.get("beam_power_index", 0))
-	var target_count := int(state.get("target_count", 0))
+	var target_data: Dictionary = state.target_data
+	var stage: Dictionary = state.stage
+	var phase := state.phase
+	phase_label.text = "[진입]" if phase == PHASE_ENTRY else ("[회수]" if phase == PHASE_RECOVERY else "[이탈]")
+	var power_index := state.beam_power_index
+	var target_count := state.target_count
+	var empty_practice := state.recovery_practice and target_count == 0
+	target_preview_rect.get_parent().visible = not empty_practice
+	health_bar.get_parent().visible = not empty_practice
 
 	if static_applied_revision != static_revision:
 		static_applied_revision = static_revision
-		var type_index := int(state.get("selected_target_type_index", -1))
+		var type_index := state.selected_target_type_index
 		if target_preview_rect != null and type_index >= 0 and type_index < target_textures.size():
 			target_preview_rect.texture = target_textures[type_index]
 		var chip_color: Color = beam["color"]
@@ -117,128 +131,117 @@ func update_view(state: Dictionary) -> void:
 			var pip_color: Color = beam["color"]
 			pip_color.a = 1.0 if i <= power_index else 0.18
 			power_pips[i].color = pip_color
-		_update_beam_slots(selected_beam, state.get("available_beams", []))
-		_update_mission_icons(state, stage)
-		mission_label.text = "%s\n단계: %s\n회수 %d/%d\n장비: %s" % [
-			stage.get("title", ""),
-			state.get("phase_name", ""),
-			int(state.get("recovered_count", 0)),
-			target_count,
-			state.get("available_beam_names", ""),
-		]
+		_update_beam_slots(selected_beam, state.available_beams, state.beam_key_slots)
+		_update_mission_icons(state)
+		var progress := "회수 %d/%d" % [state.recovered_count, target_count]
+		var practice := "회수 연습 %d/%d · 기록 제외" % [state.recovered_count, target_count] if state.recovery_practice else "실습 연습 · 기록 제외"
+		if empty_practice:
+			practice = "자유 연습 · 기록 제외"
+		mission_label.text = "%s\n%s" % [stage.get("title", ""), practice if state.practice_mode else progress]
 
-	var cargo_percent := 0.0
-	if target_max_health > 0.0:
-		cargo_percent = target_health / target_max_health * 100.0
+	var recovery := phase == PHASE_RECOVERY
+	_update_wind(state.wind_force)
+	beam_slots.visible = recovery
+	power_row.visible = recovery and not state.field_mode and not state.observation_active
+	beam_color_chip.visible = recovery
+	beam_color_chip.color = Observation.BEAM_COLOR if state.observation_active else Color(beam["color"], 1.0)
+	fuel_marker.visible = phase != PHASE_ESCAPE
+	fuel_value_label.text = "%.1f / %.0f%s" % [fuel, state.fuel_capacity, " · 잔량 주의" if fuel <= state.minimum_fuel_line else ""]
+	cargo_title.text = "화물 보존" if phase == PHASE_ESCAPE else "대상 내구도"
+	var cargo_percent := target_health / maxf(target_max_health, 1.0) * 100.0
+	var condition := "미세 손상" if target_health < target_max_health and cargo_percent > 99.5 else "%.0f%%" % cargo_percent
+	health_value_label.text = condition
+	target_label.text = str(target_data.get("name", ""))
+	if empty_practice:
+		target_label.text = "소품 연습 · 회수 대상 없음" if stage.has("props") else "회수 대상 없음"
 	if phase == PHASE_ESCAPE:
-		target_label.text = "회수 화물\n보존율 %.0f%% / 이탈 항로 유지" % cargo_percent
-		beam_label.text = "이탈 조작\nA/D 항로 보정 / Space 안정화"
-		angle_label.text = "이탈 위험 %.0f%% / 목표 고도 %.0f" % [
-			float(state.get("escape_danger", 0.0)) * 100.0,
-			float(state.get("escape_target_y", 0.0)),
-		]
-	elif phase == PHASE_ENTRY:
-		target_label.text = "%s\n진입 후 회수 대상 / 내구 %.0f%%" % [target_data.get("name", ""), cargo_percent]
-		beam_label.text = "진입 조작\nA/D 수평 보정 / Space 빠른 강하"
-		angle_label.text = "관측 %.0f%% / 안전 항로 폭 %.0f" % [
-			float(state.get("entry_observation", 0.0)),
-			float(state.get("safe_corridor_width", 0.0)),
-		]
-	else:
-		target_label.text = "%s\n질량 %.1f / 내구 %.0f%%" % [target_data.get("name", ""), float(target_data.get("mass", 0.0)), cargo_percent]
-		beam_label.text = "%s\n출력 %s / 초당 연료 %.1f" % [
-			beam.get("name", ""),
-			RecoveryData.BEAM_POWER_LABELS[power_index],
-			float(beam.get("fuel", 0.0)) * float(state.get("beam_power_fuel", 1.0)),
-		]
-		angle_label.text = "발사각 %.0f도 / 힘 %.0fx / 최소 연료선 %.0f%%" % [
-			float(state.get("beam_angle", 0.0)),
-			float(state.get("beam_power_force", 1.0)),
-			float(state.get("minimum_fuel_line", 0.0)),
-		]
-
-	if phase == PHASE_ENTRY:
-		damage_label.text = "진입 팁: 안전 항로 안에서는 관측이 감소합니다."
-	elif phase == PHASE_ESCAPE:
-		damage_label.text = "이탈 팁: Space 안정화는 위험을 줄이지만 연료를 더 씁니다."
-	else:
-		damage_label.text = state.get("last_damage_message", "")
-
-	var stage_message := str(state.get("stage_message", ""))
-	if bool(state.get("stage_finished", false)):
-		status_label.text = stage_message
-		return
-
-	var notice := "%s\n" % stage_message if not stage_message.is_empty() else ""
-	match phase:
-		PHASE_ENTRY:
-			status_label.text = "%s연료 %.0f%% / 선체 %.0f%%\n진입 %.0f%% / 관측 %.0f%%" % [
-				notice,
-				fuel,
-				hull,
-				float(state.get("entry_progress", 0.0)) * 100.0,
-				float(state.get("entry_observation", 0.0)),
-			]
-		PHASE_ESCAPE:
-			status_label.text = "%s연료 %.0f%% / 선체 %.0f%%\n이탈 %.0f%% / 화물 %.0f%%" % [
-				notice,
-				fuel,
-				hull,
-				float(state.get("escape_progress", 0.0)) * 100.0,
-				float(state.get("escape_cargo_integrity", 0.0)),
-			]
-		_:
-			var hold_text := ""
-			var recover_hold := float(state.get("recover_hold", 0.0))
-			if recover_hold > 0.0:
-				hold_text = " / 흡입 정렬 %.0f%%" % [recover_hold * 100.0]
-			status_label.text = "%s연료 %.0f%% / 선체 %.0f%% / 대상 %.0f/%.0f\n회수 %d/%d%s" % [
-				notice,
-				fuel,
-				hull,
-				target_health,
-				target_max_health,
-				int(state.get("recovered_count", 0)),
-				target_count,
-				hold_text,
-			]
+		target_label.text = "회수 화물"
+	if recovery:
+		beam_label.text = "%s · %s\n초당 연료 %.2f" % [beam.get("name", ""), RecoveryData.BEAM_POWER_LABELS[power_index], state.beam_fuel_cost]
+		angle_label.text = "각도 %.1f° · %s" % [state.beam_angle, "정밀 조준 중" if state.precision_aim else "Shift 정밀 조준"]
+		if state.field_mode:
+			var field: Dictionary = RecoveryData.FIELDS[selected_beam]
+			beam_label.text = "%s · %.1f초\n설치 연료 %.2f · 같은 종류 1개" % [beam["name"], state.field_preview.get("duration", field["duration"]), state.field_preview.get("cost", field["cost"])]
+			angle_label.text = "각도 %.1f° · 설치 거리 %.0f" % [state.beam_angle, state.field_distance]
+			if state.field_preview.get("lift_slot",0) > 0:
+				beam_label.text = "%s · 설치 완료\n횡풍 입구에서 제동" % beam.name
+				angle_label.text = ""
+		if state.observation_active:
+			beam_label.text = "관찰 광선 · V 유지\n연료 소모 없음"
+			angle_label.text = "각도 %.1f° · %s" % [state.beam_angle, "정밀 조준 중" if state.precision_aim else "Shift 정밀 조준"]
+	damage_label.text = ""
+	if recovery and not state.active_fields.is_empty():
+		var summaries: Array[String] = []
+		for field in state.active_fields:
+			summaries.append("%s %.1f초" % [RecoveryData.BEAMS[int(field["kind"])]["short"], field["remaining"]])
+		damage_label.text = "유지 중: " + " · ".join(summaries)
+	if state.observation_active and not empty_practice and not state.observation_ray.has("prop_label"):
+		damage_label.text = "파랑 경량 · 노랑 표준 · 주황 중량"
+	var guidance := Guidance.resolve(state)
+	status_label.text = guidance.text
+	beam_label.visible = recovery
+	angle_label.visible = recovery and (state.field_mode or state.precision_aim) and not angle_label.text.is_empty()
+	var urgent: bool = guidance.kind in ["warning", "release", "blocked"]
+	status_label.add_theme_color_override("font_color", UI.WARNING if urgent else UI.ACCENT)
+	help_label.text = "F 재조준 · H 도움말" if recovery else "H 도움말 · Esc 일시정지"
+	if recovery and not urgent and guidance.kind not in ["tutorial", "field", "observation"]:
+		help_label.text = "Space 유지 발사 · F 재조준\nH 도움말"
+	if guidance.kind == "tutorial" and guidance.text.begins_with("Enter"):
+		help_label.text = "H 도움말"
+	if recovery and state.field_mode and not urgent:
+		help_label.text = "A/D 각도 · W/S 거리\nH 도움말"
+	if recovery and state.active_fields.is_empty() and not state.observation_active: damage_label.text = ""
+	if urgent: help_label.text = "H 도움말"
+	elif state.observation_active: help_label.text = "A/D 조준 · H 도움말"
+	elif empty_practice and not state.field_mode: help_label.text = "Shift 정밀 조준 · V 관찰\nH 도움말"
+	elif recovery and (not state.cargo_guide.is_empty() or state.intake_index >= 0 or (guidance.kind=="capture" and guidance.text.contains("Space 놓고"))):
+		# A short pulse, switch or release cue must not say to keep firing.
+		help_label.text = "H 도움말"
+	damage_label.visible = not urgent and not damage_label.text.is_empty()
 
 
 func _build_mission_panel(info_panel: Control, wind_fan_texture: Texture2D) -> void:
-	var mission_panel := _make_panel(Vector2(20.0, 260.0), Vector2(440.0, 315.0))
+	var mission_panel := _make_panel(Vector2(20.0, 116.0), Vector2(440.0, 304.0))
+	mission_panel.name = "MissionPanel"
 	info_panel.add_child(mission_panel)
 	var mission_box := VBoxContainer.new()
 	mission_box.add_theme_constant_override("separation", 5)
 	mission_panel.add_child(mission_box)
-	mission_box.add_child(_make_title("MISSION"))
+	mission_box.add_child(_make_title("대상"))
 	mission_label = _make_label()
-	mission_label.add_theme_font_size_override("font_size", 16)
+	mission_label.add_theme_font_size_override("font_size", 20)
 	mission_box.add_child(mission_label)
 
 	var target_row := HBoxContainer.new()
 	target_row.add_theme_constant_override("separation", 12)
 	mission_box.add_child(target_row)
-	var target_preview_frame := PanelContainer.new()
+	var target_preview_frame := (Scenes.PANEL.instantiate() as PanelContainer)
+	target_preview_frame.add_theme_stylebox_override("panel", UI.panel_style(6))
 	target_preview_frame.custom_minimum_size = Vector2(96.0, 96.0)
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		target_preview_frame.add_theme_constant_override(side, 8)
 	target_row.add_child(target_preview_frame)
 	target_preview_rect = TextureRect.new()
+	target_preview_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	target_preview_rect.custom_minimum_size = Vector2(78.0, 78.0)
 	target_preview_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	target_preview_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	target_preview_frame.add_child(target_preview_rect)
 	target_label = _make_label()
-	target_label.add_theme_font_size_override("font_size", 16)
+	target_label.add_theme_font_size_override("font_size", 20)
 	target_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	target_row.add_child(target_label)
 
 	var target_strip := HBoxContainer.new()
 	target_strip.add_theme_constant_override("separation", 7)
 	mission_box.add_child(target_strip)
-	for i in range(RecoveryData.RECOVERY_OBJECTS.size()):
-		var icon_slot := PanelContainer.new()
-		icon_slot.custom_minimum_size = Vector2(130.0, 48.0)
+	var max_targets := 0
+	for stage in RecoveryData.STAGE_CONFIGS:
+		max_targets = maxi(max_targets, stage["target_types"].size())
+	for i in range(max_targets):
+		var icon_slot := (Scenes.PANEL.instantiate() as PanelContainer)
+		icon_slot.add_theme_stylebox_override("panel", UI.panel_style(4))
+		icon_slot.custom_minimum_size = Vector2(128.0, 48.0)
 		icon_slot.add_theme_constant_override("margin_left", 5)
 		icon_slot.add_theme_constant_override("margin_right", 5)
 		icon_slot.add_theme_constant_override("margin_top", 4)
@@ -249,6 +252,7 @@ func _build_mission_panel(info_panel: Control, wind_fan_texture: Texture2D) -> v
 		icon_row.add_theme_constant_override("separation", 4)
 		icon_slot.add_child(icon_row)
 		var icon_rect := TextureRect.new()
+		icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		icon_rect.custom_minimum_size = Vector2(34.0, 34.0)
 		icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -256,17 +260,17 @@ func _build_mission_panel(info_panel: Control, wind_fan_texture: Texture2D) -> v
 		target_icon_rects.append(icon_rect)
 		var icon_label := Label.new()
 		icon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		icon_label.add_theme_font_size_override("font_size", 13)
+		icon_label.add_theme_font_size_override("font_size", 16)
 		icon_row.add_child(icon_label)
 		target_icon_labels.append(icon_label)
 
-	var wind_panel := PanelContainer.new()
-	wind_panel.custom_minimum_size = Vector2(416.0, 46.0)
+	var wind_panel := (Scenes.PANEL.instantiate() as PanelContainer)
+	wind_panel.custom_minimum_size = Vector2(0.0, 46.0)
 	wind_panel.add_theme_constant_override("margin_left", 7)
 	wind_panel.add_theme_constant_override("margin_right", 7)
 	wind_panel.add_theme_constant_override("margin_top", 5)
 	wind_panel.add_theme_constant_override("margin_bottom", 5)
-	wind_panel.add_theme_stylebox_override("panel", _make_flat_style(Color(0.12, 0.14, 0.16, 0.84), Color(0.25, 0.3, 0.34, 0.72), 1, 5))
+	wind_panel.add_theme_stylebox_override("panel", _make_flat_style(UI.SURFACE, UI.BORDER, 1, 5))
 	mission_box.add_child(wind_panel)
 	var wind_row := HBoxContainer.new()
 	wind_row.add_theme_constant_override("separation", 9)
@@ -285,12 +289,12 @@ func _build_mission_panel(info_panel: Control, wind_fan_texture: Texture2D) -> v
 	wind_header.add_theme_constant_override("separation", 6)
 	wind_text_box.add_child(wind_header)
 	wind_info_label = Label.new()
-	wind_info_label.add_theme_font_size_override("font_size", 14)
+	wind_info_label.add_theme_font_size_override("font_size", 18)
 	wind_info_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	wind_header.add_child(wind_info_label)
 	wind_strength_value_label = Label.new()
 	wind_strength_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	wind_strength_value_label.add_theme_font_size_override("font_size", 14)
+	wind_strength_value_label.add_theme_font_size_override("font_size", 18)
 	wind_strength_value_label.custom_minimum_size = Vector2(70.0, 0.0)
 	wind_header.add_child(wind_strength_value_label)
 	wind_strength_bar = ProgressBar.new()
@@ -304,25 +308,33 @@ func _build_mission_panel(info_panel: Control, wind_fan_texture: Texture2D) -> v
 
 
 func _build_ship_panel(info_panel: Control) -> void:
-	var ship_panel := _make_panel(Vector2(20.0, 620.0), Vector2(440.0, 440.0))
+	var ship_panel := _make_panel(Vector2(20.0, 452.0), Vector2(440.0, 460.0))
+	ship_panel.name = "ShipPanel"
 	info_panel.add_child(ship_panel)
 	var ship_box := VBoxContainer.new()
 	ship_box.add_theme_constant_override("separation", 5)
 	ship_panel.add_child(ship_box)
-	ship_box.add_child(_make_title("BEAM / SHIP"))
+	ship_box.add_child(_make_title("장비"))
 
-	var fuel_meter := _make_meter("FUEL", Color(0.45, 0.95, 1.0))
+	var fuel_meter := _make_meter("연료", Color(0.45, 0.95, 1.0))
 	ship_box.add_child(fuel_meter["root"])
 	fuel_bar = fuel_meter["bar"]
 	fuel_value_label = fuel_meter["value"]
-	var hull_meter := _make_meter("HULL", Color(1.0, 0.68, 0.22))
+	fuel_marker = ColorRect.new()
+	fuel_marker.color = Color(1.0, 0.8, 0.3)
+	fuel_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fuel_bar.add_child(fuel_marker)
+	fuel_marker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fuel_marker.offset_right = 3.0
+	var hull_meter := _make_meter("선체", Color(1.0, 0.68, 0.22))
 	ship_box.add_child(hull_meter["root"])
 	hull_bar = hull_meter["bar"]
 	hull_value_label = hull_meter["value"]
-	var target_meter := _make_meter("CARGO", Color(0.34, 1.0, 0.55))
+	var target_meter := _make_meter("대상 내구도", Color(0.34, 1.0, 0.55))
 	ship_box.add_child(target_meter["root"])
 	health_bar = target_meter["bar"]
 	health_value_label = target_meter["value"]
+	cargo_title = target_meter["title"]
 
 	var beam_status := HBoxContainer.new()
 	beam_status.add_theme_constant_override("separation", 10)
@@ -336,9 +348,9 @@ func _build_ship_panel(info_panel: Control) -> void:
 	beam_status.add_child(beam_status_box)
 	beam_label = Label.new()
 	beam_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	beam_label.add_theme_font_size_override("font_size", 16)
+	beam_label.add_theme_font_size_override("font_size", 20)
 	beam_status_box.add_child(beam_label)
-	var power_row := HBoxContainer.new()
+	power_row = HBoxContainer.new()
 	power_row.add_theme_constant_override("separation", 6)
 	beam_status_box.add_child(power_row)
 	for i in range(RecoveryData.BEAM_POWER_LABELS.size()):
@@ -347,13 +359,13 @@ func _build_ship_panel(info_panel: Control) -> void:
 		power_row.add_child(pip)
 		power_pips.append(pip)
 
-	var beam_slots := GridContainer.new()
+	beam_slots = GridContainer.new()
 	beam_slots.columns = 4
 	beam_slots.add_theme_constant_override("h_separation", 4)
 	beam_slots.add_theme_constant_override("v_separation", 4)
 	ship_box.add_child(beam_slots)
 	for i in range(RecoveryData.BEAMS.size()):
-		var slot := PanelContainer.new()
+		var slot := (Scenes.PANEL.instantiate() as PanelContainer)
 		slot.custom_minimum_size = Vector2(0.0, 28.0)
 		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slot.add_theme_constant_override("margin_left", 3)
@@ -365,34 +377,42 @@ func _build_ship_panel(info_panel: Control) -> void:
 		var slot_label := Label.new()
 		slot_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		slot_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		slot_label.add_theme_font_size_override("font_size", 12)
+		slot_label.add_theme_font_size_override("font_size", 18)
 		slot.add_child(slot_label)
 		beam_slot_labels.append(slot_label)
 
 	angle_label = Label.new()
 	angle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	angle_label.add_theme_font_size_override("font_size", 16)
+	angle_label.add_theme_font_size_override("font_size", 20)
 	ship_box.add_child(angle_label)
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status_label.add_theme_font_size_override("font_size", 16)
-	ship_box.add_child(status_label)
+	status_label.add_theme_font_size_override("font_size", 21)
+	var action_panel := (Scenes.PANEL.instantiate() as PanelContainer)
+	action_panel.add_theme_stylebox_override("panel", UI.panel_style(8))
+	action_panel.add_child(status_label)
+	status_label.add_theme_color_override("font_color", UI.ACCENT)
+	ship_box.add_child(action_panel)
 	damage_label = Label.new()
 	damage_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	damage_label.add_theme_font_size_override("font_size", 14)
-	damage_label.add_theme_color_override("font_color", Color(1.0, 0.76, 0.48))
+	damage_label.add_theme_font_size_override("font_size", 20)
+	damage_label.add_theme_color_override("font_color", UI.MUTED)
 	ship_box.add_child(damage_label)
-	var help_label := Label.new()
+	help_label = Label.new()
 	help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help_label.add_theme_font_size_override("font_size", 15)
-	help_label.text = "진입/이탈: A/D 항로  Space 보정\n회수: A/D 각도  Q/E 빔  W/S 출력\n1~7 선택  Space 발사  Tab 대상  R 재시작"
-	ship_box.add_child(help_label)
+	help_label.add_theme_font_size_override("font_size", 22)
+	help_label.add_theme_color_override("font_color", UI.MUTED)
+	help_label.text = ""
+	var help_panel := _make_panel(Vector2(20.0, 928.0), Vector2(440.0, 132.0))
+	help_panel.name = "HelpPanel"
+	info_panel.add_child(help_panel)
+	help_panel.add_child(help_label)
 
 
-func _update_mission_icons(state: Dictionary, stage: Dictionary) -> void:
-	var type_indices: Array = state.get("target_type_indices", [])
-	var recovered_targets: Array = state.get("target_recovered", [])
-	var selected_target := int(state.get("selected_target", -1))
+func _update_mission_icons(state: RecoveryViewState) -> void:
+	var type_indices: Array[int] = state.target_type_indices
+	var recovered_targets: Array[bool] = state.target_recovered
+	var selected_target := state.selected_target
 	for i in range(target_icon_frames.size()):
 		var has_target := i < type_indices.size()
 		target_icon_frames[i].visible = has_target
@@ -404,13 +424,15 @@ func _update_mission_icons(state: Dictionary, stage: Dictionary) -> void:
 		var recovered := i < recovered_targets.size() and bool(recovered_targets[i])
 		var selected := i == selected_target and not recovered
 		target_icon_rects[i].modulate = Color(1.0, 1.0, 1.0, 0.35 if recovered else 1.0)
-		target_icon_labels[i].text = "%d\n%s" % [i + 1, "OK" if recovered else RecoveryData.RECOVERY_OBJECTS[type_index]["label"]]
+		target_icon_labels[i].text = "%d\n%s" % [i + 1, "완료" if recovered else ""]
 		target_icon_labels[i].add_theme_color_override("font_color", Color(0.62, 1.0, 0.7) if recovered else Color(0.92, 0.98, 1.0))
-		var bg_color := Color(0.15, 0.24, 0.22, 0.96) if selected else Color(0.12, 0.14, 0.16, 0.84)
-		var border_color := Color(0.42, 1.0, 0.75, 0.95) if selected else Color(0.25, 0.3, 0.34, 0.72)
+		var bg_color := Color("23564d") if selected else UI.SURFACE
+		var border_color := UI.ACCENT if selected else UI.BORDER
 		target_icon_frames[i].add_theme_stylebox_override("panel", _make_flat_style(bg_color, border_color, 2 if selected else 1, 5))
 
-	var wind_force := RecoveryVisuals.strongest_wind_force(stage)
+
+func _update_wind(wind_force: Vector2) -> void:
+	wind_info_icon.pivot_offset = wind_info_icon.size * 0.5
 	var wind_strength := wind_force.length()
 	var strength_ratio := clampf(wind_strength / 900.0, 0.0, 1.0)
 	wind_info_icon.modulate = Color(1.0, 1.0, 1.0, 0.35 if wind_strength < 1.0 else 1.0)
@@ -420,7 +442,9 @@ func _update_mission_icons(state: Dictionary, stage: Dictionary) -> void:
 	wind_info_label.text = "바람 없음" if wind_strength < 1.0 else "풍향 %s / 세기 %.0f" % [RecoveryVisuals.format_wind_direction(wind_force), wind_strength]
 
 
-func _update_beam_slots(selected_beam: int, available_beams: Array) -> void:
+func _update_beam_slots(selected_beam: int, available_beams: Array, key_slots: Array) -> void:
+	for order in range(key_slots.size()):
+		beam_slots.move_child(beam_slot_panels[int(key_slots[order])], order)
 	for i in range(beam_slot_panels.size()):
 		if i >= RecoveryData.BEAMS.size():
 			continue
@@ -428,28 +452,30 @@ func _update_beam_slots(selected_beam: int, available_beams: Array) -> void:
 		var color: Color = beam["color"]
 		var selected := i == selected_beam
 		var available := available_beams.has(i)
-		var bg_color := color.darkened(0.45) if selected else Color(0.12, 0.14, 0.16, 0.92)
+		var bg_color := color.darkened(0.45) if selected else UI.SURFACE
 		if not available:
 			bg_color = Color(0.055, 0.06, 0.07, 0.78)
 		bg_color.a = 0.96 if selected else 0.72
-		var border_color := color.lightened(0.2) if selected else Color(0.25, 0.3, 0.34, 0.72)
+		var border_color := color.lightened(0.2) if selected else UI.BORDER
 		if not available:
 			border_color = Color(0.14, 0.15, 0.17, 0.72)
 		beam_slot_panels[i].add_theme_stylebox_override("panel", _make_flat_style(bg_color, border_color, 2 if selected else 1, 5))
 		var label := beam_slot_labels[i]
-		label.text = "%d%s" % [i + 1, beam["short"]] if available else "%d잠김" % [i + 1]
+		beam_slot_panels[i].visible = available
+		label.text = "%d %s" % [key_slots.find(i)+1, beam["short"]]
 		var label_color := Color.WHITE if selected else Color(0.7, 0.78, 0.82)
 		if not available:
-			label_color = Color(0.34, 0.38, 0.42)
+			label_color = Color("8295a0")
 		label.add_theme_color_override("font_color", label_color)
 
 
 func _make_panel(pos: Vector2, panel_size: Vector2) -> PanelContainer:
-	var panel := PanelContainer.new()
+	var panel := (Scenes.PANEL.instantiate() as PanelContainer)
 	panel.position = pos
 	panel.size = panel_size
 	panel.custom_minimum_size = panel_size
-	panel.add_theme_constant_override("margin_left", 12)
+	var panel_style := UI.panel_style(12)
+	panel.add_theme_stylebox_override("panel", panel_style)
 	panel.add_theme_constant_override("margin_right", 12)
 	panel.add_theme_constant_override("margin_top", 10)
 	panel.add_theme_constant_override("margin_bottom", 10)
@@ -460,7 +486,7 @@ func _make_title(text: String) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_size_override("font_size", 26)
-	label.add_theme_color_override("font_color", Color(0.56, 0.95, 1.0))
+	label.add_theme_color_override("font_color", UI.ACCENT)
 	return label
 
 
@@ -505,7 +531,7 @@ func _make_meter(title: String, color: Color) -> Dictionary:
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fill)
 	root.add_child(bar)
-	return {"root": root, "bar": bar, "value": value_label}
+	return {"root": root, "bar": bar, "value": value_label, "title": title_label}
 
 
 func _make_flat_style(bg_color: Color, border_color: Color, border_width: int, radius: int) -> StyleBoxFlat:

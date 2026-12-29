@@ -1,5 +1,8 @@
 extends Node2D
 
+const MassProfile := preload("res://scripts/recovery/recovery_mass_profile.gd")
+const BeamFx := preload("res://scripts/recovery/recovery_beam_fx.gd")
+
 const RecoveryData := preload("res://scripts/recovery/recovery_data.gd")
 const RecoveryVisuals := preload("res://scripts/recovery/recovery_visuals.gd")
 const RecoveryTargetState := preload("res://scripts/recovery/recovery_target_state.gd")
@@ -19,17 +22,21 @@ const BEAM_FORCE_HORIZONTAL_MAX_SPEED := RecoveryData.BEAM_FORCE_HORIZONTAL_MAX_
 const BEAM_FORCE_MAX_ANGULAR_SPEED := RecoveryData.BEAM_FORCE_MAX_ANGULAR_SPEED
 const BEAM_ROTATION_TORQUE := RecoveryData.BEAM_ROTATION_TORQUE
 const BEAM_ROTATION_MAX_SPEED := RecoveryData.BEAM_ROTATION_MAX_SPEED
-const SLOW_BEAM_INDEX := RecoveryData.SLOW_BEAM_INDEX
 const EMITTER_TIP_DISTANCE := RecoveryData.EMITTER_TIP_DISTANCE
 
 var ufo: Node2D
 var beam_emitter_pivot: Node2D
 var ground_y := 1000.0
 var beam_line: Line2D
+var beam_fx: BeamFx
 var beam_fx_lines: Array[Line2D] = []
 var force_fx_ring: Line2D
 var force_fx_arrow: Line2D
 var force_fx_sparks: Array[Line2D] = []
+var obstruction_query: Callable
+var lift_clearance_query: Callable
+const LIFT_HULL_MARGIN := 70.0
+const LIFT_HULL_BRAKE := 600.0
 
 
 func setup(next_ufo: Node2D, next_emitter_pivot: Node2D, next_ground_y: float, beam_width: float) -> void:
@@ -47,7 +54,11 @@ func _create_beam_lines(beam_width: float) -> void:
 	beam_line.default_color = Color(0.45, 0.9, 1.0, 0.65)
 	beam_line.visible = false
 	beam_line.z_index = 20
+	beam_line.antialiased = true
 	add_child(beam_line)
+	beam_fx = BeamFx.new()
+	beam_fx.z_index = 4
+	beam_line.add_child(beam_fx)
 
 	for i in range(3):
 		var fx_line := Line2D.new()
@@ -55,8 +66,20 @@ func _create_beam_lines(beam_width: float) -> void:
 		fx_line.visible = false
 		fx_line.z_index = 21 + i
 		fx_line.width = 3.0
+		fx_line.antialiased = true
 		add_child(fx_line)
 		beam_fx_lines.append(fx_line)
+
+	var glow := GradientTexture2D.new()
+	glow.width = 4
+	glow.height = 64
+	glow.fill_from = Vector2(0.5, 0)
+	glow.fill_to = Vector2(0.5, 1)
+	glow.gradient = Gradient.new()
+	glow.gradient.offsets = PackedFloat32Array([0, 0.25, 0.5, 0.75, 1])
+	glow.gradient.colors = PackedColorArray([Color(Color.WHITE, 0), Color(Color.WHITE, 0.36), Color.WHITE, Color(Color.WHITE, 0.36), Color(Color.WHITE, 0)])
+	beam_fx_lines[0].texture = glow
+	beam_fx_lines[0].texture_mode = Line2D.LINE_TEXTURE_STRETCH
 
 
 func _create_force_effects() -> void:
@@ -104,6 +127,12 @@ func find_target(origin: Vector2, direction: Vector2, target_states: Array[Recov
 	var best_distance_along := INF
 	var best_hit_position := origin + direction * beam_range
 	var normalized_direction := direction.normalized()
+	var block: Dictionary = obstruction_query.call(origin, best_hit_position) if obstruction_query.is_valid() else {}
+	if beam_emitter_pivot != null and obstruction_query.is_valid():
+		var nozzle_block: Dictionary = obstruction_query.call(beam_emitter_pivot.global_position, origin)
+		if not nozzle_block.is_empty():
+			return {"index": -1, "position": nozzle_block["position"], "blocked": true, "blocker": nozzle_block.get("name", "")}
+	var blocked_distance: float = origin.distance_to(block["position"]) if not block.is_empty() else INF
 
 	for i in range(target_states.size()):
 		var state: RecoveryTargetState = target_states[i]
@@ -114,6 +143,11 @@ func find_target(origin: Vector2, direction: Vector2, target_states: Array[Recov
 		var to_target := target_body.global_position - origin
 		var distance_along := to_target.dot(normalized_direction)
 		if distance_along < 0.0 or distance_along > beam_range:
+			continue
+		if distance_along >= blocked_distance:
+			continue
+		# Assisted aiming cannot acquire a target across a wall beside the ray.
+		if obstruction_query.is_valid() and not obstruction_query.call(origin, target_body.global_position).is_empty():
 			continue
 
 		var closest_point := origin + normalized_direction * distance_along
@@ -127,9 +161,14 @@ func find_target(origin: Vector2, direction: Vector2, target_states: Array[Recov
 			best_distance_along = distance_along
 			best_hit_position = closest_point
 
+	var clipped := best_index < 0 and not block.is_empty()
+	# Terrain ends a missed ray quietly, only a shield needs a detour warning.
+	var blocked: bool = clipped and not block.get("surface",false)
 	return {
 		"index": best_index,
-		"position": best_hit_position,
+		"position": block["position"] if clipped else best_hit_position,
+		"blocked": blocked,
+		"blocker": block.get("name", "") if blocked else "",
 	}
 
 
@@ -137,25 +176,35 @@ func apply_beam_effect(index: int, target_body: RigidBody2D, hit_position: Vecto
 	if target_body == null:
 		return false
 
-	if index == SLOW_BEAM_INDEX:
-		return true
+	if RecoveryData.FIELDS.has(index):
+		return false
 
-	var force_offset := hit_position - target_body.global_position
+	var center := MassProfile.world_center(target_body)
+	# Translation acts at the actual COM, independent of assisted ray contact.
+	var force_offset := center - target_body.global_position
 	match index:
 		0:
+			if _brake_lift_near_hull(target_body, delta): return false
 			apply_speed_limited_force(target_body, Vector2.UP * get_mass_assisted_force(target_body, BEAM_FORCE_SCREEN_UP, BEAM_FORCE_SCREEN_UP_MASS_ASSIST) * power_force, BEAM_FORCE_SCREEN_UP_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
 		1:
 			var local_up := -target_body.global_transform.y.normalized()
+			if local_up.y < 0.0 and _brake_lift_near_hull(target_body, delta):
+				# A tilted local beam must retain its lateral transport component.
+				var lateral_force := Vector2(local_up.x, 0.0) * get_mass_assisted_force(target_body, BEAM_FORCE_LOCAL_UP, BEAM_FORCE_LOCAL_UP_MASS_ASSIST) * power_force
+				apply_speed_limited_force(target_body, lateral_force, BEAM_FORCE_LOCAL_UP_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
+				return false
 			apply_speed_limited_force(target_body, local_up * get_mass_assisted_force(target_body, BEAM_FORCE_LOCAL_UP, BEAM_FORCE_LOCAL_UP_MASS_ASSIST) * power_force, BEAM_FORCE_LOCAL_UP_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
 		2:
-			apply_speed_limited_torque(target_body, -BEAM_ROTATION_TORQUE * power_force, BEAM_ROTATION_MAX_SPEED * power_speed)
-			apply_speed_limited_force(target_body, get_beam_force_direction(index, target_body, hit_position, beam_direction) * get_mass_assisted_force(target_body, BEAM_FORCE_HORIZONTAL, BEAM_FORCE_HORIZONTAL_MASS_ASSIST) * 0.45 * power_force, BEAM_FORCE_HORIZONTAL_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
+			if target_body.get_meta("rotation_support", false): _support_horizontal_transport(target_body, delta)
+			apply_speed_limited_torque(target_body, -BEAM_ROTATION_TORQUE * power_force, BEAM_ROTATION_MAX_SPEED * power_speed, delta)
 		3:
-			apply_speed_limited_torque(target_body, BEAM_ROTATION_TORQUE * power_force, BEAM_ROTATION_MAX_SPEED * power_speed)
-			apply_speed_limited_force(target_body, get_beam_force_direction(index, target_body, hit_position, beam_direction) * get_mass_assisted_force(target_body, BEAM_FORCE_HORIZONTAL, BEAM_FORCE_HORIZONTAL_MASS_ASSIST) * 0.45 * power_force, BEAM_FORCE_HORIZONTAL_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
+			if target_body.get_meta("rotation_support", false): _support_horizontal_transport(target_body, delta)
+			apply_speed_limited_torque(target_body, BEAM_ROTATION_TORQUE * power_force, BEAM_ROTATION_MAX_SPEED * power_speed, delta)
 		4:
+			_support_horizontal_transport(target_body, delta)
 			apply_speed_limited_force(target_body, Vector2.LEFT * get_mass_assisted_force(target_body, BEAM_FORCE_HORIZONTAL, BEAM_FORCE_HORIZONTAL_MASS_ASSIST) * power_force, BEAM_FORCE_HORIZONTAL_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
 		5:
+			_support_horizontal_transport(target_body, delta)
 			apply_speed_limited_force(target_body, Vector2.RIGHT * get_mass_assisted_force(target_body, BEAM_FORCE_HORIZONTAL, BEAM_FORCE_HORIZONTAL_MASS_ASSIST) * power_force, BEAM_FORCE_HORIZONTAL_MAX_SPEED * power_speed, delta, force_offset, BEAM_FORCE_MAX_ANGULAR_SPEED)
 	return false
 
@@ -206,61 +255,39 @@ func apply_speed_limited_force(body: RigidBody2D, force: Vector2, max_speed: flo
 	return adjusted_force
 
 
-func apply_speed_limited_torque(body: RigidBody2D, torque: float, max_angular_speed: float) -> float:
+func apply_speed_limited_torque(body: RigidBody2D, torque: float, max_angular_speed: float, delta := 1.0 / 60.0) -> float:
 	if is_zero_approx(torque) or max_angular_speed <= 0.0:
 		return 0.0
-	var torque_direction := signf(torque)
-	body.angular_velocity = clampf(body.angular_velocity, -max_angular_speed, max_angular_speed)
-	var directional_speed := body.angular_velocity * torque_direction
-	var adjusted_torque := torque * get_force_speed_multiplier(directional_speed, max_angular_speed)
+	# Servo toward a readable spin rate; opposite input first brakes the spin.
+	# Torque remains bounded, so large rotational inertia still takes longer.
+	var desired_speed := signf(torque) * max_angular_speed
+	var error := desired_speed - body.angular_velocity
+	var adjusted_torque := clampf(error / max_angular_speed, -1.0, 1.0) * absf(torque)
+	var direct := PhysicsServer2D.body_get_direct_state(body.get_rid())
+	if direct != null and direct.inverse_inertia > 0.0:
+		var step_limit := absf(error) / (direct.inverse_inertia * maxf(delta, 0.0001))
+		adjusted_torque = clampf(adjusted_torque, -step_limit, step_limit)
 	body.apply_torque(adjusted_torque)
 	return adjusted_torque
 
 
-func set_beam_visual(index: int, origin: Vector2, hit_position: Vector2, hit_target: bool, power_force: float, power_index: int, fx_time: float) -> void:
-	var beam: Dictionary = BEAMS[index]
-	var base_color: Color = beam["color"]
-	var alpha := (0.78 if hit_target else 0.38) * lerpf(0.82, 1.12, float(power_index) / 2.0)
-	base_color.a = alpha
+func set_beam_visual(index: int, origin: Vector2, hit_position: Vector2, hit_target: bool, power_force: float, power_index: int, fx_time: float, blocked := false) -> void:
+	if RecoveryData.FIELDS.has(index):
+		hide_beam_lines()
+		return
+	var color: Color = BEAMS[index].color
+	var alpha := (0.78 if hit_target else 0.32) * lerpf(0.82, 1.12, float(power_index) / 2.0)
 	var visual_end := RecoveryVisuals.clip_to_ground(origin, hit_position, ground_y)
-
-	beam_line.clear_points()
-	beam_line.add_point(origin)
-	beam_line.add_point(visual_end)
-	beam_line.default_color = base_color
-	beam_line.width = [14.0, 12.0, 10.0, 10.0, 11.0, 11.0, 13.0][index] * lerpf(0.75, 1.22, (power_force - 0.55) / 1.0)
+	beam_fx.present(index, origin, visual_end, hit_target, blocked, fx_time)
+	beam_line.points = PackedVector2Array([origin, visual_end])
+	beam_line.default_color = Color(color, alpha)
+	beam_line.width = [14.0, 12.0, 10.0, 10.0, 11.0, 11.0][index] * lerpf(0.75, 1.22, power_force - 0.55)
 	beam_line.visible = true
 
-	var effect_color := base_color.lightened(0.25)
-	effect_color.a = minf(1.0, alpha + 0.12)
-	var secondary_color := Color.WHITE
-	secondary_color.a = 0.58 if hit_target else 0.22
+	_config_fx_line_node(beam_fx_lines[0], beam_line.points, Color(color, alpha * 0.67), beam_line.width * 5.0)
+	_config_fx_line_node(beam_fx_lines[1], beam_fx.rail(1.0), Color(color, alpha), 3.5)
+	_config_fx_line_node(beam_fx_lines[2], beam_fx.rail(-1.0), Color(color.lightened(0.6), alpha), 2.0)
 
-	for fx_line in beam_fx_lines:
-		fx_line.visible = false
-
-	match index:
-		0:
-			_config_fx_line(0, RecoveryVisuals.make_wavy_points(origin, visual_end, 8.0, fx_time * 8.0), effect_color, 5.0)
-			_config_fx_line(1, [origin, visual_end], secondary_color, 2.0)
-		1:
-			_config_fx_line(0, RecoveryVisuals.make_wavy_points(origin, visual_end, 11.0, fx_time * 7.0), effect_color, 4.0)
-			_config_fx_line(1, RecoveryVisuals.make_wavy_points(origin, visual_end, -8.0, fx_time * 6.0), Color(0.58, 1.0, 0.7, alpha), 3.0)
-		2:
-			_config_fx_line(0, RecoveryVisuals.make_wavy_points(origin, visual_end, 15.0, fx_time * 9.0), effect_color, 4.0)
-			_config_fx_line(1, RecoveryVisuals.make_wavy_points(origin, visual_end, -15.0, fx_time * 9.0 + PI), secondary_color, 2.0)
-		3:
-			_config_fx_line(0, RecoveryVisuals.make_wavy_points(origin, visual_end, -15.0, fx_time * 9.0), effect_color, 4.0)
-			_config_fx_line(1, RecoveryVisuals.make_wavy_points(origin, visual_end, 15.0, fx_time * 9.0 + PI), secondary_color, 2.0)
-		4:
-			_config_fx_line(0, RecoveryVisuals.make_offset_points(origin, visual_end, Vector2.LEFT * 12.0), effect_color, 4.0)
-			_config_fx_line(1, RecoveryVisuals.make_offset_points(origin, visual_end, Vector2.LEFT * 24.0), Color(0.82, 0.68, 1.0, alpha), 3.0)
-		5:
-			_config_fx_line(0, RecoveryVisuals.make_offset_points(origin, visual_end, Vector2.RIGHT * 12.0), effect_color, 4.0)
-			_config_fx_line(1, RecoveryVisuals.make_offset_points(origin, visual_end, Vector2.RIGHT * 24.0), Color(1.0, 0.62, 0.82, alpha), 3.0)
-		SLOW_BEAM_INDEX:
-			_config_fx_line(0, RecoveryVisuals.make_wavy_points(origin, visual_end, 6.0, -fx_time * 5.0), effect_color, 4.0)
-			_config_fx_line(1, [origin, visual_end], Color(0.9, 0.98, 1.0, alpha), 2.0)
 
 
 func clip_beam_to_ground(origin: Vector2, target_position: Vector2) -> Vector2:
@@ -286,32 +313,44 @@ func update_force_effect(index: int, contact_position: Vector2, beam_direction: 
 	if force_direction == Vector2.ZERO:
 		force_direction = -beam_direction.normalized()
 
-	var radius := 16.0 + sin(fx_time * 18.0) * 3.0
-	var ring_points := []
-	for i in range(25):
-		var angle := TAU * float(i) / 24.0
-		ring_points.append(contact_position + Vector2(cos(angle), sin(angle)) * radius)
+	var radius := 15.0 + sin(fx_time * 9.0) * 2.0
+	var ring_points := PackedVector2Array()
+	for i in 33:
+		ring_points.append(contact_position + Vector2.from_angle(TAU * i / 32.0) * radius)
 	_config_fx_line_node(force_fx_ring, ring_points, color.lightened(0.2), 3.0)
 
+	beam_fx.force = force_direction
 	var normal := force_direction.orthogonal()
-	var arrow_points := []
-	if index == 2 or index == 3:
-		arrow_points = _make_circular_arrow_points(contact_position, index == 3, target_body)
+	var turning := index in [2, 3]
+	var center := MassProfile.world_center(target_body) if target_body != null else contact_position
+	var turn := 1.0 if index == 3 else -1.0
+	var angle := turn * fx_time * 2.8 - PI / 2
+	var points := PackedVector2Array()
+	var tip := contact_position + force_direction * (72.0 + 4.0 * sin(fx_time * 6.0))
+	var heading := force_direction
+	if turning:
+		for i in 33:
+			points.append(center + Vector2.from_angle(angle - turn * (32 - i) * 0.115) * 54.0)
+		tip = points[-1]
+		heading = Vector2.from_angle(angle + turn * PI / 2)
 	else:
-		arrow_points = [
-			contact_position - force_direction * 32.0,
-			contact_position + force_direction * 24.0,
-			contact_position + force_direction * 8.0 + normal * 9.0,
-			contact_position + force_direction * 24.0,
-			contact_position + force_direction * 8.0 - normal * 9.0,
-		]
-	_config_fx_line_node(force_fx_arrow, arrow_points, Color.WHITE, 4.0)
+		points.append(contact_position + force_direction * 17.0)
+		points.append(tip)
+	points.append(tip - heading * 16 + heading.orthogonal() * 10)
+	points.append(tip)
+	points.append(tip - heading * 16 - heading.orthogonal() * 10)
+	beam_fx.arrow = points
+	_config_fx_line_node(force_fx_arrow, points, Color.WHITE, 4.5)
 
-	for i in range(force_fx_sparks.size()):
-		var offset := (float(i) - 1.0) * 12.0
-		var spark_start := contact_position + normal * offset - force_direction * 8.0
-		var spark_end := spark_start - force_direction * (18.0 + sin(fx_time * 15.0 + float(i)) * 5.0)
-		_config_fx_line_node(force_fx_sparks[i], [spark_start, spark_end], color, 2.0)
+	for i in force_fx_sparks.size():
+		var phase := fposmod(fx_time * 2.0 + float(i) / 3, 1.0)
+		var start := contact_position + normal * (i - 1) * 15.0 - force_direction * (18.0 + phase * 25.0)
+		var end := start - force_direction * 12.0
+		if turning:
+			var a := angle + turn * (0.4 + i * 0.36)
+			start = center + Vector2.from_angle(a) * 54.0
+			end = center + Vector2.from_angle(a + turn * 0.2) * 54.0
+		_config_fx_line_node(force_fx_sparks[i], [start, end], Color(color, 0.95 - 0.65 * (i * 0.5 if turning else phase)), 3.0)
 
 
 func get_beam_force_direction(index: int, target_body: RigidBody2D, contact_position: Vector2, beam_direction: Vector2) -> Vector2:
@@ -324,13 +363,13 @@ func get_beam_force_direction(index: int, target_body: RigidBody2D, contact_posi
 			return Vector2.UP
 		2:
 			if target_body != null:
-				var radial := (contact_position - target_body.global_position).normalized()
+				var radial := (contact_position - MassProfile.world_center(target_body)).normalized()
 				if radial != Vector2.ZERO:
 					return radial.rotated(-PI * 0.5)
 			return beam_direction.orthogonal()
 		3:
 			if target_body != null:
-				var radial := (contact_position - target_body.global_position).normalized()
+				var radial := (contact_position - MassProfile.world_center(target_body)).normalized()
 				if radial != Vector2.ZERO:
 					return radial.rotated(PI * 0.5)
 			return -beam_direction.orthogonal()
@@ -358,45 +397,27 @@ func hide_force_effects() -> void:
 		spark.visible = false
 
 
-func _make_circular_arrow_points(contact_position: Vector2, clockwise: bool, target_body: RigidBody2D) -> Array:
-	var center := contact_position
-	if target_body != null:
-		center = target_body.global_position
-
-	var radial := contact_position - center
-	if radial.length() < 8.0:
-		radial = Vector2.RIGHT * 32.0
-	var radius := clampf(radial.length(), 26.0, 46.0)
-	var base_angle := radial.angle()
-	var direction_sign := 1.0 if clockwise else -1.0
-	var start_angle := base_angle - direction_sign * 1.05
-	var arc_angle := direction_sign * 1.85
-	var points := []
-	var segment_count := 14
-
-	for i in range(segment_count + 1):
-		var t := float(i) / float(segment_count)
-		var angle := start_angle + arc_angle * t
-		points.append(center + Vector2(cos(angle), sin(angle)) * radius)
-
-	var end_angle := start_angle + arc_angle
-	var end_point: Vector2 = points[points.size() - 1]
-	var tangent := Vector2(-sin(end_angle), cos(end_angle)) * direction_sign
-	var side := tangent.orthogonal()
-	points.append(end_point - tangent * 14.0 + side * 8.0)
-	points.append(end_point)
-	points.append(end_point - tangent * 14.0 - side * 8.0)
-	return points
-
-
-func _config_fx_line_node(line: Line2D, points: Array, color: Color, width: float) -> void:
-	line.clear_points()
-	for point in points:
-		line.add_point(point)
+func _config_fx_line_node(line: Line2D, points: PackedVector2Array, color: Color, width: float) -> void:
+	line.points = points
 	line.default_color = color
 	line.width = width
 	line.visible = true
 
 
-func _config_fx_line(index: int, points: Array, color: Color, width: float) -> void:
-	_config_fx_line_node(beam_fx_lines[index], points, color, width)
+func _support_horizontal_transport(body: RigidBody2D, delta: float) -> void:
+	# While lateral/rotation beams hit (or lift brakes): cancel gravity and brake vertical drift.
+	# No stored altitude, position lock or effect after release.
+	var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity", 980.0))
+	body.apply_central_force(Vector2.UP * gravity * body.gravity_scale * body.mass)
+	body.linear_velocity.y = move_toward(body.linear_velocity.y, body.linear_velocity.y * exp(-4.0 * delta), 900.0 * delta)
+
+
+func _brake_lift_near_hull(body: RigidBody2D, delta: float) -> bool:
+	if not lift_clearance_query.is_valid(): return false
+	var clearance: float = lift_clearance_query.call(body)
+	var braking_distance := LIFT_HULL_MARGIN + BEAM_FORCE_SCREEN_UP_MAX_SPEED * BEAM_FORCE_SCREEN_UP_MAX_SPEED / (2.0 * LIFT_HULL_BRAKE)
+	if clearance >= braking_distance: return false
+	var safe_speed := sqrt(2.0 * LIFT_HULL_BRAKE * maxf(0.0, clearance - LIFT_HULL_MARGIN))
+	body.linear_velocity.y = maxf(body.linear_velocity.y, -safe_speed)
+	_support_horizontal_transport(body, delta)
+	return true

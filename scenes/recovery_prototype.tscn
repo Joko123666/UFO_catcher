@@ -1,7 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsqjptcwx3irk"]
+[gd_scene format=3 uid="uid://bsqjptcwx3irk"]
 
-[ext_resource type="Script" path="res://scripts/recovery_prototype.gd" id="1_0d4ts"]
+[ext_resource type="Script" uid="uid://dbsv0vijf5g4h" path="res://scripts/recovery_prototype.gd" id="1_0d4ts"]
 
-[node name="RecoveryPrototype" type="Node2D"]
+[node name="RecoveryPrototype" type="Node2D" unique_id=320632260]
 script = ExtResource("1_0d4ts")
-
