@@ -1,4 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-/build/windows/
+/build/*
+!/build/.gdignore
+__pycache__/
+*.py[cod]
