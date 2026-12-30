@@ -37,6 +37,7 @@ const RecoveryData := preload("res://scripts/recovery/recovery_data.gd")
 const RecoveryRules := preload("res://scripts/recovery/recovery_rules.gd")
 const RecoveryFieldLab := preload("res://scripts/recovery/recovery_field_lab.gd")
 const RecoverySandboxSetup := preload("res://scripts/recovery/recovery_sandbox_setup.gd")
+const TestPicker := preload("res://scripts/recovery/recovery_test_picker.gd")
 const RecoveryTestObjects := preload("res://scripts/recovery/recovery_test_objects.gd")
 const RecoveryObstacles := preload("res://scripts/recovery/recovery_obstacles.gd")
 var obstacles := RecoveryObstacles.new()
@@ -1160,6 +1161,13 @@ func _input(event: InputEvent) -> void:
 	if screen_flow.route_modal_key(event):
 		get_viewport().set_input_as_handled()
 		return
+	# A held arrow may be the first key after a popup loses window focus.
+	# Offer it to the focused picker before filtering repeated menu actions.
+	if event.pressed and ui_mode in [RecoveryData.MODE_TEST_MENU, RecoveryData.MODE_SANDBOX_SETUP]:
+		var picker := get_viewport().gui_get_focus_owner() as TestPicker
+		if picker and picker.resume_navigation(event):
+			get_viewport().set_input_as_handled()
+			return
 	# Held accept keys must not buy multiple ranks through native Button repeats.
 	if ui_mode == RecoveryData.MODE_UPGRADES and event.echo and event.keycode in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE]:
 		get_viewport().set_input_as_handled()

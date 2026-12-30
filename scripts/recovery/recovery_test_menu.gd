@@ -12,6 +12,7 @@ signal event_requested(id: String)
 const Data := preload("res://scripts/recovery/recovery_data.gd")
 const UI := preload("res://scripts/recovery/recovery_ui_style.gd")
 const Scenes := preload("res://scripts/recovery/recovery_ui_scenes.gd")
+const TestPicker := preload("res://scripts/recovery/recovery_test_picker.gd")
 var ui: Control
 var stage_picker: OptionButton
 var recovery_button: Button
@@ -34,7 +35,7 @@ func setup(stage_index: int, resume_lesson: bool, focus_key: String,events: Arra
 	box.add_child(_label("기록·보상 제외", 22, UI.WARNING))
 	var row := HBoxContainer.new(); row.size_flags_vertical = Control.SIZE_EXPAND_FILL; row.add_theme_constant_override("separation", 20); box.add_child(row)
 	var recovery := _card(row, "회수 연습", "진입·이탈 없이 임무 연습")
-	stage_picker = OptionButton.new(); stage_picker.custom_minimum_size.y = 60; stage_picker.fit_to_longest_item = false
+	stage_picker = TestPicker.new(); stage_picker.custom_minimum_size.y = 60
 	for stage in Data.STAGE_CONFIGS: stage_picker.add_item(stage.title)
 	stage_picker.select(clampi(stage_index, 0, Data.STAGE_CONFIGS.size() - 1))
 	stage_picker.item_selected.connect(func(index: int): stage_changed.emit(index))
@@ -51,7 +52,7 @@ func setup(stage_index: int, resume_lesson: bool, focus_key: String,events: Arra
 	event_items=events.duplicate(true)
 	if not event_items.is_empty():
 		lab.add_child(HSeparator.new());lab.add_child(_label("이벤트",26,UI.ACCENT))
-		event_picker=OptionButton.new();event_picker.custom_minimum_size.y=56;event_picker.fit_to_longest_item=false
+		event_picker = TestPicker.new(); event_picker.custom_minimum_size.y = 56
 		for item in event_items:event_picker.add_item(item.title)
 		lab.add_child(event_picker)
 		event_button=_button(lab,"미리보기",func():event_requested.emit(event_items[event_picker.selected].id))

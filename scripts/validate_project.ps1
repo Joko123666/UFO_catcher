@@ -72,7 +72,7 @@ $componentChecks = @(
     'verify_routes','verify_controls','verify_fields','verify_fuel_budget','verify_gameplay_variety','verify_liveries','verify_economy_ui',
     'verify_observation','verify_cargo_guidance','verify_lift_lessons','verify_handling_improvements','verify_sandbox_features',
     'verify_ui_controls_improvements','verify_obstacles','verify_transfer_controls',
-    'verify_entry_minigame','verify_mission_briefing','verify_menu_structure',
+    'verify_entry_minigame','verify_mission_briefing','verify_menu_structure','verify_test_pickers',
     'verify_cockpit_ui','verify_ui_concept','verify_briefing_campaign_flow','verify_upgrade_visuals','verify_upgrade_readability',
     'verify_stage_rebuild','verify_field_props','verify_field_regions','verify_landforms','verify_cargo_impacts',
     'verify_transfer_conditions','verify_handoff_safety',
@@ -96,7 +96,7 @@ Invoke-GodotCheck -Name 'UI and save recovery' -ExpectedCorruptSave -Arguments @
 Invoke-GodotCheck -Name 'Equipment unlocks, five-rank pricing and lossless legacy saves' -Arguments @('--headless','--fixed-fps','60','--path',$projectRoot,'--script','res://scripts/verify_unlock_progression.gd','--',"--output=$logDirectory/unlocks")
 Invoke-GodotCheck -Name 'Human-rule keyboard introduction smoke' -ExpectedHumanRuns 5 -Arguments @('--headless','--fixed-fps','60','--path',$projectRoot,'--script','res://scripts/verify_unlock_human_playtest.gd','--','--profile=learning','--runs=1','--seed=1209','--scenario=M1,M4,M7,M10,M12',"--output=$logDirectory/human")
 if ($CaptureScreenshots) {
-    foreach ($check in @('verify_stage_rebuild','verify_obstacles','verify_ui_controls_improvements','verify_sandbox_features','verify_observation','verify_fields','verify_controls')) {
+    foreach ($check in @('verify_stage_rebuild','verify_test_pickers','verify_obstacles','verify_ui_controls_improvements','verify_sandbox_features','verify_observation','verify_fields','verify_controls')) {
         Invoke-GodotCheck -Name "Rendered $check" -Arguments @('--fixed-fps','60','--path',$projectRoot,'--script',"res://scripts/$check.gd",'--',"--output=$logDirectory/rendered/$check")
     }
     Invoke-GodotCheck -Name 'Rendered initial equipment and campaign menus' -Arguments @('--fixed-fps','60','--path',$projectRoot,'--script','res://scripts/verify_unlock_progression.gd','--',"--output=$logDirectory/rendered/verify_unlock_progression")
